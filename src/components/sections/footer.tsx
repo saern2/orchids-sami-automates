@@ -1,93 +1,109 @@
-import React from 'react';
-import Image from 'next/image';
-import { Linkedin, Twitter, MessageCircle } from 'lucide-react';
-import type { ContactSetting } from '@/lib/types';
+import Image from "next/image";
+import Link from "next/link";
+import type { ContactSetting } from "@/lib/types";
+import { services } from "@/lib/marketing";
+import { bookingUrl, socialLinks } from "@/lib/site";
+import { BookCallLink } from "@/components/site/pill-link";
 
-const Footer = ({ contact }: { contact: ContactSetting | null }) => {
-  const socialLinks = [
-    { Icon: Twitter, href: "https://x.com/MemonSamiullah4" },
-    { Icon: Linkedin, href: "https://www.linkedin.com/in/samiullahmemon-956393209" },
-    { Icon: MessageCircle, href: "https://wa.me/923103011955" }
+const company = [
+  { label: "About", href: "/about" },
+  { label: "Work", href: "/projects" },
+  { label: "Industries", href: "/industries" },
+  { label: "How it works", href: "/#how-it-works" },
+  { label: "FAQ", href: "/#faq" },
+  { label: "Contact", href: "/contact" },
+];
+
+function Column({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <nav aria-label={title}>
+      <h2 className="mb-5 text-[15px] font-normal tracking-normal text-white/50">{title}</h2>
+      <ul className="grid gap-3">{children}</ul>
+    </nav>
+  );
+}
+
+const linkClass = "text-[17px] text-white/85 transition-colors hover:text-white";
+
+export default function Footer({ contact }: { contact: ContactSetting | null }) {
+  const connect = [
+    { label: "LinkedIn", href: contact?.linkedin ?? socialLinks.linkedin },
+    { label: "X", href: contact?.x ?? socialLinks.x },
+    { label: "WhatsApp", href: contact?.whatsapp ?? socialLinks.whatsapp },
   ];
 
   return (
-    <footer className="w-full bg-black text-[#A1A1AA] pt-[120px] pb-[60px] border-t border-white/5 font-sans">
-      <div className="max-w-[1280px] mx-auto px-6">
-        {/* Main Links Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-24">
-            <div className="col-span-1 lg:col-span-1">
-                <div className="flex items-center gap-3 mb-8">
-                  <Image
-                    src="/logo.png"
-                    alt="Sami Automates"
-                    width={792}
-                    height={285}
-                    className="h-32 w-auto object-contain"
-                  />
-                </div>
-            <p className="text-[15px] leading-relaxed mb-8 max-w-[300px]">
-              AI calling agents and automations for businesses that cannot afford to miss a call.
+    <footer className="border-t border-line bg-ink">
+      <div className="wrap pb-10 pt-20 md:pt-28">
+        <div className="grid grid-cols-1 gap-14 lg:grid-cols-[1.3fr_1fr_1fr_1fr] lg:gap-10">
+          <div className="max-w-[340px]">
+            <p className="text-[15px] text-white/50">Work with us</p>
+            <p className="mt-4 text-[26px] leading-[1.15] tracking-[-0.03em] text-white">
+              Start with a free 15-minute call about what you want automated.
             </p>
-            <div className="flex items-center gap-4">
-               {socialLinks.map(({ Icon, href }, i) => (
-                 <a key={i} href={href} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-primary hover:border-primary hover:text-white transition-all">
-                   <Icon size={18} />
-                 </a>
-               ))}
+            <div className="mt-7">
+              <BookCallLink />
             </div>
           </div>
 
-          <div>
-            <h4 className="text-white font-bold uppercase tracking-widest text-xs mb-8">Navigation</h4>
-            <ul className="space-y-4">
-              {[
-                { label: 'Home', href: '/' },
-                { label: 'How it works', href: '#how-it-works' },
-                { label: 'Services', href: '#services' },
-                { label: 'Work', href: '#portfolio' },
-                { label: 'About', href: '#about' },
-                { label: 'Contact', href: '#contact' }
-              ].map((item) => (
-                <li key={item.label}>
-                  <a href={item.href} className="text-[15px] font-medium hover:text-white transition-colors">{item.label}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <Column title="Services">
+            {services.map((s) => (
+              <li key={s.slug}>
+                <Link href={`/services#${s.slug}`} className={linkClass}>
+                  {s.title}
+                </Link>
+              </li>
+            ))}
+          </Column>
 
-          <div>
-            <h4 className="text-white font-bold uppercase tracking-widest text-xs mb-8">What we build</h4>
-            <ul className="space-y-4">
-              {['AI calling agents', 'Appointment booking', 'Lead follow-up', 'Chatbots', 'n8n workflows'].map((item) => (
-                <li key={item}>
-                  <a href="#services" className="text-[15px] font-medium hover:text-white transition-colors">{item}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <Column title="Company">
+            {company.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className={linkClass}>
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </Column>
 
-          <div>
-            <h4 className="text-white font-bold uppercase tracking-widest text-xs mb-8">Contact</h4>
-            <div className="space-y-6">
-                 <div>
-                    <div className="text-white font-bold text-sm mb-1">Contact</div>
-                    {contact?.email && (
-                      <a href={`mailto:${contact.email}`} className="text-[14px] hover:text-white transition-colors">{contact.email}</a>
-                    )}
-                 </div>
-            </div>
-          </div>
+          <Column title="Connect">
+            {contact?.email && (
+              <li>
+                <a href={`mailto:${contact.email}`} className={`${linkClass} break-all`}>
+                  {contact.email}
+                </a>
+              </li>
+            )}
+            <li>
+              <a href={bookingUrl} className={linkClass} {...(bookingUrl.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                Book a call
+              </a>
+            </li>
+            {connect.map((item) => (
+              <li key={item.label}>
+                <a href={item.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </Column>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-white/5 opacity-50">
-          <div className="text-[13px] font-bold tracking-tight mb-4 md:mb-0">
-            © {new Date().getFullYear()} Sami Automates
+        <div className="mt-20 flex flex-col gap-6 border-t border-line pt-8 md:flex-row md:items-center md:justify-between">
+          <Link href="/" aria-label="Sami Automates home">
+            <Image src="/logo.png" alt="Sami Automates" width={792} height={285} className="h-12 w-auto" />
+          </Link>
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-2 text-[15px] text-dim-text">
+            <Link href="/privacy" className="transition-colors hover:text-white">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="transition-colors hover:text-white">
+              Terms of Service
+            </Link>
+            <span>© {new Date().getFullYear()} Sami Automates. All rights reserved.</span>
           </div>
         </div>
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}

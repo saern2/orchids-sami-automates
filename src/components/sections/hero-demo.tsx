@@ -11,7 +11,7 @@ import { Phone, CalendarCheck, UserPlus } from "lucide-react";
 const HeroDemo = () => {
   return (
     <div
-      className="demo-card relative w-full max-w-[420px] mx-auto lg:mx-0 rounded-[24px] sm:rounded-[28px] border border-white/10 bg-[#0B0B10]/90 backdrop-blur-xl shadow-[0_30px_80px_-30px_rgba(139,92,246,0.35)] p-4 sm:p-6 text-left"
+      className="demo-card relative w-full max-w-[440px] mx-auto lg:ml-auto lg:mr-0 rounded-[24px] sm:rounded-[28px] border border-white/10 bg-[#0B0B10]/90 backdrop-blur-xl shadow-[0_30px_80px_-30px_rgba(139,92,246,0.35)] p-4 sm:p-6 text-left"
       aria-label="Example of a call handled by an AI calling agent"
     >
       {/* Header */}
@@ -20,7 +20,7 @@ const HeroDemo = () => {
           <span className="demo-live w-1.5 h-1.5 rounded-full bg-emerald-400" />
           Example call
         </div>
-        <span className="text-[11px] font-semibold text-white/35 tabular-nums">Thu · 6:42 PM</span>
+        <span className="text-[11px] font-semibold text-white/35 tabular-nums">Thu, 6:42 PM</span>
       </div>
 
       {/* Incoming call */}

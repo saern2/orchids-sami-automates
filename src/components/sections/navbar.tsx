@@ -1,130 +1,84 @@
 "use client";
 
-import React, { useState } from 'react';
-import Image from 'next/image';
+import { useEffect, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Menu, X } from "lucide-react";
+import { BookCallLink } from "@/components/site/pill-link";
 
-const Navbar = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+const navLinks = [
+  { label: "Services", href: "/services" },
+  { label: "Work", href: "/projects" },
+  { label: "Industries", href: "/industries" },
+  { label: "About", href: "/about" },
+];
 
-    const navLinks = [
-      { label: 'Home', href: '/' },
-      { label: 'How it works', href: '#how-it-works' },
-      { label: 'Services', href: '#services' },
-      { label: 'Work', href: '#portfolio' },
-      { label: 'About', href: '#about' }
-    ];
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+
+  // Close the mobile menu on navigation and lock the page behind it while open.
+  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
 
   return (
-          <div 
-            className="navbar w-nav w-full bg-[#080808] px-[20px] md:px-[20px] border-b border-white/5 fixed top-0 left-0 right-0 z-[100]"
-            style={{
-              height: 'auto',
-              minHeight: '60px',
-              display: 'block',
-            }}
-          >
-            <div 
-              className="container-large w-container mx-auto max-w-[1356px] h-full py-0.5 md:py-1"
-            >
-            <div 
-              className="nav-flex-wrapper flex items-center justify-between w-full h-full"
-            >
-              {/* Logo Section */}
-                <a 
-                  href="/" 
-                  className="brand-logo w-nav-brand flex items-center shrink-0" 
-                  aria-label="home"
-                >
-                    <Image
-                      src="/logo.png"
-                      alt="Sami Automates"
-                      width={792}
-                      height={285}
-                      priority
-                      className="h-10 md:h-14 w-auto object-contain transition-all"
-                    />
-                </a>
+    <header className="fixed inset-x-0 top-0 z-[100] border-b border-white/[0.06] bg-ink/80 backdrop-blur-xl">
+      <div className="wrap flex h-[72px] items-center justify-between gap-6 md:h-[84px]">
+        <Link href="/" aria-label="Sami Automates home" className="flex shrink-0 items-center">
+          <Image src="/logo.png" alt="Sami Automates" width={792} height={285} priority className="h-10 w-auto md:h-12" />
+        </Link>
 
-          {/* Desktop Navigation Links */}
-          <nav 
-            role="navigation" 
-            className="nav-menu w-nav-menu hidden lg:flex items-center gap-x-[32px]"
-          >
-            {navLinks.map((link) => (
-              <a 
-                key={link.label}
-                href={link.href} 
-                className="nav-link w-nav-link text-white/70 text-[14px] font-bold uppercase tracking-widest transition-all hover:text-white"
-                style={{ fontFamily: 'var(--font-sans)' }}
+        <nav aria-label="Main" className="hidden items-center gap-9 lg:flex">
+          {navLinks.map((link) => {
+            const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={active ? "page" : undefined}
+                className={`text-[17px] tracking-[0.01em] transition-colors hover:text-white ${active ? "text-white" : "text-white/70"}`}
               >
                 {link.label}
-              </a>
-            ))}
-          </nav>
+              </Link>
+            );
+          })}
+        </nav>
 
-          {/* CTA Button Section */}
-          <div className="flex items-center">
-            <a 
-              href="#contact" 
-              className="cta hidden sm:inline-block bg-primary text-white px-[24px] py-[10px] rounded-full text-[14px] font-bold transition-all hover:bg-accent hover:scale-[1.05] shadow-[0_0_20px_rgba(139,92,246,0.3)]"
-              style={{ 
-                fontFamily: 'var(--font-display)',
-              }}
-            >
-              Book a free call
-            </a>
-
-            {/* Mobile Menu Button */}
-            <div 
-              className="menu-button w-nav-button block lg:hidden ml-4 p-2 cursor-pointer transition-transform active:scale-95" 
-              aria-label="menu" 
-              role="button"
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-            >
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                {isMenuOpen ? (
-                  <path d="M18 6L6 18M6 6L18 18" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
-                ) : (
-                  <>
-                    <path d="M3 12H21" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
-                    <path d="M3 6H21" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
-                    <path d="M3 18H21" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
-                  </>
-                )}
-              </svg>
-            </div>
-          </div>
+        <div className="flex items-center gap-2">
+          <BookCallLink size="sm" className="hidden sm:inline-flex" />
+          <button
+            type="button"
+            className="grid h-11 w-11 place-items-center rounded-full border border-white/10 text-white lg:hidden"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <X size={20} /> : <Menu size={20} />}
+          </button>
         </div>
       </div>
 
-      {/* Mobile Menu Overlay */}
-      {isMenuOpen && (
-        <div className="lg:hidden fixed inset-0 top-[60px] md:top-[65px] bg-[#080808]/95 backdrop-blur-xl z-[99] animate-in fade-in slide-in-from-top-4 duration-300">
-          <nav className="flex flex-col items-center justify-center h-full gap-y-8 pb-32">
-            {navLinks.map((link) => (
-              <a 
-                key={link.label}
-                href={link.href} 
-                onClick={() => setIsMenuOpen(false)}
-                className="text-white text-2xl font-bold uppercase tracking-[0.2em] transition-all hover:text-primary"
-                style={{ fontFamily: 'var(--font-display)' }}
-              >
+      {open && (
+        <div id="mobile-menu" className="absolute inset-x-0 top-full h-[calc(100dvh-72px)] overflow-y-auto bg-ink md:h-[calc(100dvh-84px)] lg:hidden">
+          <nav aria-label="Mobile" className="wrap flex flex-col pb-16 pt-6">
+            {[...navLinks, { label: "Contact", href: "/contact" }].map((link) => (
+              <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className="border-b border-white/[0.08] py-5 text-[28px] tracking-[-0.03em] text-white">
                 {link.label}
-              </a>
+              </Link>
             ))}
-            <a 
-              href="#contact" 
-              onClick={() => setIsMenuOpen(false)}
-              className="mt-4 bg-primary text-white px-8 py-4 rounded-full text-lg font-bold shadow-[0_0_20px_rgba(139,92,246,0.3)]"
-              style={{ fontFamily: 'var(--font-display)' }}
-            >
-              Book a free call
-            </a>
+            <div className="mt-10">
+              <BookCallLink size="lg" />
+            </div>
           </nav>
         </div>
       )}
-    </div>
+    </header>
   );
-};
-
-export default Navbar;
+}

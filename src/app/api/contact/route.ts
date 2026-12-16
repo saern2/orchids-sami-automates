@@ -1,11 +1,10 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { clientIp, createRateLimiter } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 
 const MAX_BODY_BYTES = 16 * 1024;
-const RATE_LIMIT = 5;
-const RATE_WINDOW_MS = 10 * 60 * 1000;
 const UPSTREAM_TIMEOUT_MS = 10_000;
 
 const contactSchema = z.object({
@@ -17,31 +16,8 @@ const contactSchema = z.object({
   website: z.string().max(500).optional().default(""),
 });
 
-// In-memory rate limit: good enough for a single Node process. It resets on
-// restart and is not shared between instances; swap for a store if scaled out.
-const hits = new Map<string, number[]>();
-
-function isRateLimited(ip: string, now: number): boolean {
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < RATE_WINDOW_MS);
-  if (recent.length >= RATE_LIMIT) {
-    hits.set(ip, recent);
-    return true;
-  }
-  recent.push(now);
-  hits.set(ip, recent);
-  if (hits.size > 5000) {
-    for (const [key, times] of hits) {
-      if (times.every((t) => now - t >= RATE_WINDOW_MS)) hits.delete(key);
-    }
-  }
-  return false;
-}
-
-function clientIp(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for");
-  if (forwarded) return forwarded.split(",")[0].trim();
-  return request.headers.get("x-real-ip") ?? "unknown";
-}
+// 5 requests per IP per 10 minutes.
+const isRateLimited = createRateLimiter(5, 10 * 60 * 1000);
 
 export async function POST(request: Request) {
   const length = Number(request.headers.get("content-length") ?? 0);
@@ -49,7 +25,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "Request too large." }, { status: 413 });
   }
 
-  if (isRateLimited(clientIp(request), Date.now())) {
+  if (isRateLimited(clientIp(request))) {
     return NextResponse.json(
       { ok: false, error: "Too many requests. Please try again later." },
       { status: 429 },
