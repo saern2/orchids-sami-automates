@@ -73,10 +73,37 @@ Copy `.env.example` to `.env.local` for local work. Never commit real values.
 | `CONTACT_WEBHOOK_URL` | runtime, server only | n8n webhook that receives `{ name, email, phone, message }` from `/api/contact`. |
 | `CHAT_WEBHOOK_URL` | runtime, server only, optional | n8n webhook for the chat assistant. See "Chat assistant". |
 | `NEXT_PUBLIC_BOOKING_URL` | build, optional | Overrides the booking link used by every "Book a free call" button (https only). |
+| `NEXT_PUBLIC_GA_ID` | build, optional | Google Analytics 4 measurement ID (`G-XXXXXXXXXX`). Unset means no analytics script and no events. See "SEO and analytics". |
+| `NEXT_PUBLIC_GSC_VERIFICATION` | build, optional | Google Search Console code (the `content` value of the "HTML tag" method). Adds the `google-site-verification` meta tag. |
 | `SUPABASE_DB_URL` | **local only** | Postgres connection string for `npm run db:migrate`. Use the Session pooler string from Supabase → Connect (IPv4). **Do not add this on Hostinger.** |
 
 `NEXT_PUBLIC_*` values are inlined at build time, so they must exist before `npm run build`
 runs. Runtime values are read by the server on each request.
+
+## SEO and analytics
+
+- **Share images** are drawn in code at 1200x630: `src/app/opengraph-image.tsx` for the site
+  and `src/app/(site)/projects/[slug]/opengraph-image.tsx` for each project (its title and
+  category). Both use `src/lib/og.tsx`. There is no image file to update.
+- **Structured data**: `ProfessionalService` and `FAQPage` on the home page, `Service` (one
+  per entry in `src/lib/marketing.ts`) on `/services`, `CreativeWork` on each project, and
+  `BreadcrumbList` on the inner pages (`breadcrumbList()` in `src/lib/seo.ts`).
+- **Internal links**: each service has a `projectCategory` in `src/lib/marketing.ts`. Up to
+  three published projects in that category are linked under the service on `/services`,
+  and each project page links back to its service. A service without a `projectCategory`
+  (currently CRM and sales automation) shows no project links.
+- **`public/llms.txt`** summarises the business for AI crawlers. It is a static file with
+  the production domain written in; update it by hand when services or key URLs change.
+- **Icons and manifest**: `src/app/favicon.ico`, `icon.png`, `apple-icon.png`,
+  `src/app/manifest.ts` and `public/icon-192.png` / `icon-512.png`, all cut from the logo.
+- **Analytics is off by default.** Set `NEXT_PUBLIC_GA_ID` on Hostinger and redeploy to
+  load GA4 on the public pages (never on `/admin`). Three events are sent:
+  `book_call_click` (any link to the booking URL), `contact_form_submit` (after the form
+  is accepted) and `chat_opened`. Set `NEXT_PUBLIC_GSC_VERIFICATION` to verify the site in
+  Google Search Console.
+- **Security headers** are set for every response in `next.config.ts`. There is no
+  Content-Security-Policy; adding one means allowing Supabase storage, cal.com and Google
+  Analytics explicitly.
 
 ## Content model
 
