@@ -1,0 +1,42 @@
+# Sami Automates
+
+> Sami Automates is an AI automation agency run by Sami Memon. It builds AI voice agents, chatbots, lead generation systems, CRM and sales automation, n8n workflow automation and custom AI web apps for growing businesses. Every project is quoted at a fixed price after a free 15-minute call, and systems are built inside the client's own accounts so the client owns them.
+
+Site: https://sami-automates.site
+Book a free 15-minute call: https://cal.com/sami-automates-pc2s80/15min
+Contact form: https://sami-automates.site/contact
+
+## Services
+
+- [AI voice agents](https://sami-automates.site/services#ai-voice-agents): Inbound calls answered on the first ring and outbound follow-ups made on schedule, with appointments booked while the caller is still on the line. Works with Vapi, Retell, Google Calendar, HubSpot and Airtable.
+- [AI chatbots and assistants](https://sami-automates.site/services#ai-chatbots): Assistants for a website, WhatsApp, Slack or Telegram that answer from the client's own content, capture the lead and hand over to the team with full context.
+- [Lead generation and outreach](https://sami-automates.site/services#lead-generation): Prospect lists built on demand, each lead researched and contacted with a personalised first message.
+- [CRM and sales automation](https://sami-automates.site/services#crm-sales-automation): Every call, form and chat lands in the CRM with notes and a next step. Leads are qualified and bookings are made without retyping.
+- [Workflow automation](https://sami-automates.site/services#workflow-automation): The repeated work between tools, automated and monitored in n8n: inbox triage, invoices, content publishing, reports and reminders.
+- [Custom AI web apps](https://sami-automates.site/services#custom-ai-apps): A web interface the client's team logs into, with AI doing the heavy lifting behind it, for cases where an off-the-shelf tool does not fit.
+
+## How a project runs
+
+1. A 15-minute call about how leads, calls and repetitive tasks are handled today.
+2. A fixed price and a go-live date before any work starts.
+3. Build and test together, inside the client's accounts.
+4. Go live, with support.
+
+## Who it is for
+
+Medical and dental clinics, real estate, agencies and B2B services, home services, law and professional firms, coaches and content businesses. Details: https://sami-automates.site/industries
+
+## Key pages
+
+- [Home](https://sami-automates.site/): Overview, selected work, client reviews, services, process and FAQ.
+- [Services](https://sami-automates.site/services): The six services in detail, what each includes and the tools it connects to.
+- [Work](https://sami-automates.site/projects): Published projects by category, each with its own page describing what the system does and what it connects to.
+- [Industries](https://sami-automates.site/industries): The problems each kind of business has and what the system handles.
+- [About](https://sami-automates.site/about): Who runs the company and how it works with clients.
+- [Contact](https://sami-automates.site/contact): Contact form and booking link.
+- [Sitemap](https://sami-automates.site/sitemap.xml): Every page, including each project page.
+
+## Optional
+
+- [Privacy Policy](https://sami-automates.site/privacy)
+- [Terms of Service](https://sami-automates.site/terms)
