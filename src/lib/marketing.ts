@@ -13,11 +13,14 @@ export interface Service {
   detail: string;
   includes: string[];
   connects: string[];
+  /** Project category (as set in /admin) whose projects are linked from this service. */
+  projectCategory?: string;
 }
 
 export const services: Service[] = [
   {
     slug: "ai-voice-agents",
+    projectCategory: "Voice agents",
     title: "AI voice agents",
     summary:
       "Inbound calls answered on the first ring and outbound follow-ups made on schedule, with appointments booked while the caller is still on the line.",
@@ -33,6 +36,7 @@ export const services: Service[] = [
   },
   {
     slug: "ai-chatbots",
+    projectCategory: "Chatbots",
     title: "AI chatbots and assistants",
     summary:
       "Assistants for your website, WhatsApp, Slack or Telegram that answer from your own content, capture the lead and hand over to your team with full context.",
@@ -48,6 +52,7 @@ export const services: Service[] = [
   },
   {
     slug: "lead-generation",
+    projectCategory: "Lead generation",
     title: "Lead generation and outreach",
     summary:
       "Prospect lists built on demand, each lead researched and contacted with a personalised first message, without hours of manual prospecting.",
@@ -78,6 +83,7 @@ export const services: Service[] = [
   },
   {
     slug: "workflow-automation",
+    projectCategory: "Workflows",
     title: "Workflow automation",
     summary:
       "The repeated work between your tools, automated and monitored in n8n: inbox triage, invoices, content publishing, reports and reminders.",
@@ -93,6 +99,7 @@ export const services: Service[] = [
   },
   {
     slug: "custom-ai-apps",
+    projectCategory: "Web apps",
     title: "Custom AI web apps",
     summary:
       "When an off-the-shelf tool does not fit, we build the app: a web interface your team logs into, with AI doing the heavy lifting behind it.",

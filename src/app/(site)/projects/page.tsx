@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import { breadcrumbList, pageMetadata } from "@/lib/seo";
 import PageHeader from "@/components/site/page-header";
+import JsonLd from "@/components/site/json-ld";
 import ProjectCard from "@/components/site/project-card";
 import FinalCTASection from "@/components/sections/cta-final";
 import { getAllPublishedProjects } from "@/lib/content";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Our work: AI agents and automation projects",
   description:
     "Voice agents, chatbots, lead generation systems, n8n workflows and AI web apps built by Sami Automates, with what each one does and what changed for the client.",
-  alternates: { canonical: "/projects" },
-};
+  path: "/projects",
+});
 
 export default async function ProjectsPage() {
   const projects = await getAllPublishedProjects();
@@ -17,6 +19,7 @@ export default async function ProjectsPage() {
 
   return (
     <>
+      <JsonLd data={breadcrumbList([{ name: "Work", path: "/projects" }])} />
       <PageHeader
         title="Systems we have shipped."
         lead="Real systems for real clients, built and deployed by us. Open any one to see what it does, what it connects to and what changed for the business."

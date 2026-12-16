@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { breadcrumbList, pageMetadata } from "@/lib/seo";
 import PageHeader from "@/components/site/page-header";
+import JsonLd from "@/components/site/json-ld";
 import AboutMe from "@/components/sections/about-me";
 import StatsBar from "@/components/sections/stats-bar";
 import { buildStats } from "@/components/sections/hero";
@@ -7,12 +9,12 @@ import TestimonialsSection from "@/components/sections/testimonials";
 import FinalCTASection from "@/components/sections/cta-final";
 import { getSetting } from "@/lib/content";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About Sami Automates",
   description:
     "Sami Automates is run by Sami Memon. We build AI agents, chatbots and n8n automations, and you work directly with the person who builds your system.",
-  alternates: { canonical: "/about" },
-};
+  path: "/about",
+});
 
 const principles = [
   {
@@ -38,6 +40,7 @@ export default async function AboutPage() {
 
   return (
     <>
+      <JsonLd data={breadcrumbList([{ name: "About", path: "/about" }])} />
       <PageHeader
         title="We build AI systems that businesses actually use."
         lead="Sami Automates designs, builds and supports AI agents and automations for growing businesses. The work is practical: systems that answer leads, book appointments and remove manual tasks."

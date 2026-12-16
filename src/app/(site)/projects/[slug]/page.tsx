@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
 import PageHeader from "@/components/site/page-header";
@@ -10,6 +11,7 @@ import FinalCTASection from "@/components/sections/cta-final";
 import { getAllPublishedProjects } from "@/lib/content";
 import { visualFor } from "@/lib/project-visuals";
 import { slugSchema } from "@/lib/validation";
+import { breadcrumbList, pageMetadata, serviceForCategory } from "@/lib/seo";
 import { siteName, siteUrl } from "@/lib/site";
 import type { Project } from "@/lib/types";
 
@@ -36,18 +38,14 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const found = await findProject(slug);
   if (!found) return { title: "Project not found", robots: { index: false } };
   const { project } = found;
-  return {
+  // The share image is generated from the title in ./opengraph-image.tsx.
+  return pageMetadata({
     title: project.title,
     description: project.summary,
-    alternates: { canonical: `/projects/${project.slug}` },
-    openGraph: {
-      type: "article",
-      url: `/projects/${project.slug}`,
-      title: project.title,
-      description: project.summary,
-      ...(project.cover_url ? { images: [{ url: project.cover_url }] } : {}),
-    },
-  };
+    path: `/projects/${project.slug}`,
+    type: "article",
+    ownImage: true,
+  });
 }
 
 export default async function ProjectPage({ params }: Params) {
@@ -56,6 +54,7 @@ export default async function ProjectPage({ params }: Params) {
   if (!found) notFound();
   const { project, others } = found;
   const visual = visualFor(project);
+  const service = serviceForCategory(project.category);
 
   return (
     <>
@@ -69,6 +68,13 @@ export default async function ProjectPage({ params }: Params) {
           creator: { "@type": "Organization", name: siteName, url: siteUrl },
           keywords: project.stack.join(", "),
         }}
+      />
+
+      <JsonLd
+        data={breadcrumbList([
+          { name: "Work", path: "/projects" },
+          { name: project.title, path: `/projects/${project.slug}` },
+        ])}
       />
 
       <PageHeader title={project.title} lead={visual.outcome} back={{ href: "/projects", label: "All projects" }}>
@@ -144,11 +150,22 @@ export default async function ProjectPage({ params }: Params) {
           )}
         </div>
 
-        <div className="flex flex-col items-start gap-4 border-t border-line py-12 sm:flex-row sm:items-center">
-          <BookCallLink>Get something like this</BookCallLink>
-          <PillLink href="/contact" variant="ghost">
-            Send a message instead
-          </PillLink>
+        <div className="border-t border-line py-12">
+          {service && (
+            <p className="t-body mb-8 max-w-[62ch]">
+              This project is part of our{" "}
+              <Link href={`/services#${service.slug}`} className="link-underline text-white">
+                {service.title}
+              </Link>{" "}
+              service.
+            </p>
+          )}
+          <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+            <BookCallLink>Get something like this</BookCallLink>
+            <PillLink href="/contact" variant="ghost">
+              Send a message instead
+            </PillLink>
+          </div>
         </div>
       </div>
 

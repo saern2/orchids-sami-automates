@@ -16,6 +16,8 @@ const title = "AI agents, chatbots and workflow automation | Sami Automates";
 const description =
   "Sami Automates builds AI voice agents, chatbots, lead generation systems and n8n automations that answer every enquiry, follow up every lead and take repetitive work off your team. Fixed price, agreed before work starts.";
 
+// Share images come from app/opengraph-image.tsx (and one per project page).
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: title, template: `%s | ${siteName}` },
@@ -28,13 +30,11 @@ export const metadata: Metadata = {
     siteName,
     title,
     description,
-    images: [{ url: "/logo.png", width: 792, height: 285, alt: siteName }],
   },
   twitter: {
     card: "summary_large_image",
     title,
     description,
-    images: ["/logo.png"],
   },
 };
 

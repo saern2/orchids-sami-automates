@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import PageHeader from "@/components/site/page-header";
 import ContactForm from "@/components/sections/contact-form";
 import { PillLink } from "@/components/site/pill-link";
 import { getSetting } from "@/lib/content";
 import { bookingIsExternal, bookingUrl, socialLinks } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact",
   description:
     "Book a free 15-minute call or send a message. Tell us what you want automated and we reply within 24 hours with what we would build.",
-  alternates: { canonical: "/contact" },
-};
+  path: "/contact",
+});
 
 export default async function ContactPage() {
   const contact = await getSetting("contact");

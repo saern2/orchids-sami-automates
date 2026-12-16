@@ -1,20 +1,23 @@
 import type { Metadata } from "next";
+import { breadcrumbList, pageMetadata } from "@/lib/seo";
 import { Check } from "lucide-react";
 import PageHeader from "@/components/site/page-header";
+import JsonLd from "@/components/site/json-ld";
 import { BookCallLink } from "@/components/site/pill-link";
 import FinalCTASection from "@/components/sections/cta-final";
 import { industries } from "@/lib/marketing";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Industries we build AI automation for",
   description:
     "AI agents and automation for clinics, real estate, agencies, home services, professional firms and content businesses: enquiries answered, leads followed up, admin handled.",
-  alternates: { canonical: "/industries" },
-};
+  path: "/industries",
+});
 
 export default function IndustriesPage() {
   return (
     <>
+      <JsonLd data={breadcrumbList([{ name: "Industries", path: "/industries" }])} />
       <PageHeader
         title="AI automation for the way your industry works."
         lead="The tools are the same; the problems are not. Here is what slows each kind of business down, and what we build to fix it."

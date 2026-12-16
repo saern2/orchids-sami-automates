@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import PageHeader from "@/components/site/page-header";
 import { getSetting } from "@/lib/content";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
   description: "What information the Sami Automates website collects, why, and how to ask for it to be removed.",
-  alternates: { canonical: "/privacy" },
-};
+  path: "/privacy",
+});
 
 export default async function PrivacyPage() {
   const contact = await getSetting("contact");
