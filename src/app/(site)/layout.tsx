@@ -1,6 +1,8 @@
 import Navbar from "@/components/sections/navbar";
 import Footer from "@/components/sections/footer";
 import ChatWidget from "@/components/site/chat-widget";
+import Analytics from "@/components/site/analytics";
+import { gaId } from "@/lib/analytics";
 import { getSetting } from "@/lib/content";
 import { bookingIsExternal, bookingUrl } from "@/lib/site";
 
@@ -22,6 +24,8 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       </main>
       <Footer contact={contact} />
       <ChatWidget bookingUrl={bookingUrl} bookingIsExternal={bookingIsExternal} />
+      {/* Off by default: nothing is loaded unless NEXT_PUBLIC_GA_ID is set at build time. */}
+      {gaId && <Analytics gaId={gaId} bookingUrl={bookingIsExternal ? bookingUrl : null} />}
     </div>
   );
 }

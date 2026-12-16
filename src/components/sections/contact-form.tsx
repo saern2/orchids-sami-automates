@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
+import { track } from "@/lib/analytics";
 
 const fieldClass =
   "w-full rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4 text-[17px] text-white placeholder:text-white/30 outline-none transition-colors focus:border-brand-purple/70";
@@ -28,6 +29,7 @@ export default function ContactForm() {
       });
       if (response.ok) {
         setStatus("success");
+        track("contact_form_submit");
         setFormData({ name: "", email: "", phone: "", message: "", website: "" });
       } else {
         setStatus("error");

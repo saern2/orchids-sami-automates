@@ -17,6 +17,7 @@ const description =
   "Sami Automates builds AI voice agents, chatbots, lead generation systems and n8n automations that answer every enquiry, follow up every lead and take repetitive work off your team. Fixed price, agreed before work starts.";
 
 // Share images come from app/opengraph-image.tsx (and one per project page).
+const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION?.trim();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -36,6 +37,8 @@ export const metadata: Metadata = {
     title,
     description,
   },
+  // Added only when the variable is set (Google Search Console → HTML tag method).
+  ...(gscVerification ? { verification: { google: gscVerification } } : {}),
 };
 
 export const viewport: Viewport = {

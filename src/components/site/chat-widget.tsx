@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUp, MessageCircle, X } from "lucide-react";
+import { track } from "@/lib/analytics";
 
 type Action = "book" | "contact" | "services" | "work";
 interface Message {
@@ -178,7 +179,10 @@ export default function ChatWidget({ bookingUrl, bookingIsExternal }: { bookingU
       <button
         ref={launcherRef}
         type="button"
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => {
+          if (!open) track("chat_opened");
+          setOpen(!open);
+        }}
         aria-expanded={open}
         aria-controls={panelId}
         aria-label={open ? "Close chat with the Sami Automates assistant" : "Open chat with the Sami Automates assistant"}
