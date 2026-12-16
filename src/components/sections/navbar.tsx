@@ -31,7 +31,7 @@ export default function Navbar() {
     <header className="fixed inset-x-0 top-0 z-[100] border-b border-white/[0.06] bg-ink/80 backdrop-blur-xl">
       <div className="wrap flex h-[72px] items-center justify-between gap-6 md:h-[84px]">
         <Link href="/" aria-label="Sami Automates home" className="flex shrink-0 items-center">
-          <Image src="/logo.png" alt="Sami Automates" width={792} height={285} priority className="h-10 w-auto md:h-12" />
+          <Image src="/logo.png" alt="Sami Automates" width={792} height={285} priority sizes="140px" className="h-10 w-auto md:h-12" />
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-9 lg:flex">

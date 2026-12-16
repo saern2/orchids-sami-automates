@@ -91,7 +91,7 @@ export default function Footer({ contact }: { contact: ContactSetting | null }) 
 
         <div className="mt-20 flex flex-col gap-6 border-t border-line pt-8 md:flex-row md:items-center md:justify-between">
           <Link href="/" aria-label="Sami Automates home">
-            <Image src="/logo.png" alt="Sami Automates" width={792} height={285} className="h-12 w-auto" />
+            <Image src="/logo.png" alt="Sami Automates" width={792} height={285} sizes="140px" className="h-12 w-auto" />
           </Link>
           <div className="flex flex-wrap items-center gap-x-8 gap-y-2 text-[15px] text-dim-text">
             <Link href="/privacy" className="transition-colors hover:text-white">
