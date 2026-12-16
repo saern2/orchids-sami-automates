@@ -89,8 +89,9 @@ export default async function ProjectPage({ params }: Params) {
       </PageHeader>
 
       <div className="wrap">
+        {/* Covers uploaded in /admin are 3:2 (1536x1024); a 16:9 frame cut off their top and bottom. */}
         {project.cover_url && (
-          <div className="panel relative aspect-[16/9] overflow-hidden">
+          <div className="panel relative aspect-[3/2] overflow-hidden">
             <Image src={project.cover_url} alt={`${project.title}: system overview`} fill priority sizes="(min-width: 1320px) 1240px, 95vw" className="object-cover" />
           </div>
         )}

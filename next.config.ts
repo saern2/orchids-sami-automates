@@ -27,6 +27,10 @@ const nextConfig: NextConfig = {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
   images: {
+    // Uploaded files get a new UUID name every time, so a URL never changes content.
+    // Keep optimised copies for 31 days instead of re-fetching from Supabase every minute.
+    minimumCacheTTL: 2678400,
+    formats: ["image/avif", "image/webp"],
     remotePatterns: [
       {
         protocol: "https",
