@@ -1,48 +1,50 @@
-"use client";
+import { BookCallLink } from "@/components/site/pill-link";
 
-import React from 'react';
-import { motion } from 'framer-motion';
+const points = [
+  {
+    title: "Built around how you already work",
+    body: "Your calendar, your CRM, your opening hours and the way you speak to customers. Nothing is replaced; the system plugs into what you use today.",
+  },
+  {
+    title: "You test it before your customers see it",
+    body: "You test every agent and workflow yourself and ask for changes. It goes live when it works the way you want, not before.",
+  },
+  {
+    title: "A fixed price, agreed up front",
+    body: "You get a clear scope, a fixed price and a go-live date after the first call, before any work starts.",
+  },
+  {
+    title: "It stays yours",
+    body: "Everything is built inside your own accounts. Calls, bookings and customer details stay where they are, under your control.",
+  },
+];
 
-const IntroSection = () => {
+/** The offer in plain terms, followed by the four objections people raise first. */
+export default function IntroSection() {
   return (
-    <section className="relative w-full bg-[#080808] section-spacing overflow-hidden">
-      <div className="container relative mx-auto px-6 z-10 text-center">
-        <motion.div 
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="glass-card p-12 md:p-24 shadow-2xl relative overflow-hidden"
-        >
-          {/* Subtle background glow */}
-          <div className="absolute top-0 left-0 w-full h-full bg-primary/5 blur-[120px] pointer-events-none" />
-          
-          <div className="inline-block mb-6 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/5 text-primary text-sm font-bold tracking-widest uppercase">
-            What you get
-          </div>
-          
-          <h2 className="text-4xl md:text-6xl font-black text-white leading-tight mb-8">
-            Your phone gets answered. Your calendar fills up. <span className="text-gradient">You stay on the job.</span>
-          </h2>
-          
-          <div className="text-xl md:text-2xl font-medium text-white/80 mb-12 leading-relaxed max-w-4xl mx-auto">
-            A missed call is usually a lost customer. An AI agent picks up on the first ring, answers the usual questions, books the appointment and sends you the details. The same systems follow up on leads, confirm bookings and keep your CRM current.
-          </div>
-          
-          <p className="max-w-4xl mx-auto text-lg text-white/60 leading-relaxed mb-16">
-            Everything is built around how your business already works: your calendar, your CRM, your opening hours and the way you speak to customers. You approve the script and hear it before it goes live.
+    <section className="band band-raised">
+      <div className="wrap grid grid-cols-1 gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+        <div>
+          <h2 className="t-h2 text-white">Slow replies and manual work cost you customers.</h2>
+          <p className="t-lead mt-7 max-w-[46ch]">
+            Leads go cold while they wait for an answer, follow-ups depend on who has time, and your team retypes the
+            same details from one tool into another. We build AI systems that respond in seconds, follow up on schedule
+            and handle the repetitive work, so your people spend their time on customers.
           </p>
+          <div className="mt-10">
+            <BookCallLink>Tell us about your business</BookCallLink>
+          </div>
+        </div>
 
-          <a 
-            href="#contact" 
-            className="inline-flex items-center justify-center px-10 py-5 text-lg font-bold text-white bg-transparent border border-white/20 rounded-full transition-all duration-300 hover:bg-white hover:text-black hover:scale-105"
-          >
-            Tell us about your business
-          </a>
-        </motion.div>
+        <ul className="grid grid-cols-1 border-t border-line sm:grid-cols-2">
+          {points.map((point, i) => (
+            <li key={point.title} className={`border-b border-line py-8 sm:py-10 ${i % 2 === 0 ? "sm:pr-10" : "sm:border-l sm:pl-10"}`}>
+              <h3 className="t-h3 text-white">{point.title}</h3>
+              <p className="t-body mt-3">{point.body}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
-};
-
-export default IntroSection;
+}

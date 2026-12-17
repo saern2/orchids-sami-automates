@@ -1,12 +1,48 @@
 # Sami Automates
 
-Marketing site for Sami Automates (AI agents and workflow automation). Single-page
-Next.js 15 App Router site. Portfolio content lives in Supabase (Postgres + Storage +
-Auth) and is managed through a small admin panel at `/admin`. The contact form posts to a
-server endpoint that forwards to an n8n webhook.
+Marketing site for Sami Automates (AI agents, chatbots and workflow automation). Next.js 15
+App Router. Portfolio content lives in Supabase (Postgres + Storage + Auth) and is managed
+through a small admin panel at `/admin`. The contact form and the chat assistant post to
+server endpoints that forward to n8n webhooks.
 
-Stack: Next.js 15, React 19, Tailwind CSS 4, framer-motion, zod, Supabase. Package
-manager: **npm** (`package-lock.json` is the lockfile; do not use bun/yarn/pnpm).
+Stack: Next.js 15, React 19, Tailwind CSS 4, zod, Supabase. Package manager: **npm**
+(`package-lock.json` is the lockfile; do not use bun/yarn/pnpm).
+
+## Pages
+
+Public pages live in `src/app/(site)` and share one layout (navbar, footer, chat assistant):
+
+| Route | What it is |
+|---|---|
+| `/` | Home: hero, stats, clients and tools strip, work, reviews, services, process, industries, about, FAQ |
+| `/services` | The six services in detail (`#ai-voice-agents`, `#ai-chatbots`, ...) |
+| `/projects`, `/projects/[slug]` | All published projects by category, and one page per project |
+| `/industries`, `/about`, `/contact` | Industries, company page, contact form and booking link |
+| `/privacy`, `/terms` | Legal pages. **Have these reviewed before relying on them.** |
+
+Where things are edited:
+
+- **Marketing copy** (services, process steps, industries, FAQ, stats, clients-and-tools
+  strip): `src/lib/marketing.ts`. The chat assistant answers from the same file.
+- **Booking link**: `src/lib/site.ts` (default) or `NEXT_PUBLIC_BOOKING_URL`.
+- **Project card line and coded thumbnail**: `src/lib/project-visuals.ts`, keyed by project
+  slug. Thumbnails are drawn in code (`src/components/site/project-thumb.tsx`), so there is
+  no image to upload for cards. A project without an entry falls back to its summary and a
+  thumbnail derived from its category and stack. The cover image uploaded in `/admin` is
+  shown at the top of the project's own page.
+- **Reviews figure**: the rating and review count come from the `fiverr` site setting in
+  `/admin` → Settings. The platform name and profile link are never shown on the public site.
+
+## Chat assistant
+
+The floating assistant posts to `POST /api/chat` (`{ message, sessionId }`). The route
+validates with zod (message 1–500 characters), caps the body at 4 KB and rate-limits to 20
+messages per IP per 10 minutes. If `CHAT_WEBHOOK_URL` is set, the message is forwarded to
+that n8n webhook, which must answer with JSON `{ "reply": "..." }` (n8n's AI Agent default
+`{ "output": "..." }` also works). If it is not set, or the webhook fails or times out
+(15 s), the assistant answers from `src/lib/assistant.ts`, which is built from the FAQ and
+services copy. Replies are rendered as plain text, and the follow-up button under a reply is
+always chosen from a fixed list in the widget, never from the webhook response.
 
 ## Commands
 
@@ -35,10 +71,39 @@ Copy `.env.example` to `.env.local` for local work. Never commit real values.
 | `SUPABASE_SERVICE_ROLE_KEY` | runtime, server only | Used by admin server actions and `/api/admin/upload`. Never reaches the browser. |
 | `ADMIN_EMAIL` | runtime, server only | The single email allowed into `/admin` (case-insensitive). |
 | `CONTACT_WEBHOOK_URL` | runtime, server only | n8n webhook that receives `{ name, email, phone, message }` from `/api/contact`. |
+| `CHAT_WEBHOOK_URL` | runtime, server only, optional | n8n webhook for the chat assistant. See "Chat assistant". |
+| `NEXT_PUBLIC_BOOKING_URL` | build, optional | Overrides the booking link used by every "Book a free call" button (https only). |
+| `NEXT_PUBLIC_GA_ID` | build, optional | Google Analytics 4 measurement ID (`G-XXXXXXXXXX`). Unset means no analytics script and no events. See "SEO and analytics". |
+| `NEXT_PUBLIC_GSC_VERIFICATION` | build, optional | Google Search Console code (the `content` value of the "HTML tag" method). Adds the `google-site-verification` meta tag. |
 | `SUPABASE_DB_URL` | **local only** | Postgres connection string for `npm run db:migrate`. Use the Session pooler string from Supabase → Connect (IPv4). **Do not add this on Hostinger.** |
 
 `NEXT_PUBLIC_*` values are inlined at build time, so they must exist before `npm run build`
 runs. Runtime values are read by the server on each request.
+
+## SEO and analytics
+
+- **Share images** are drawn in code at 1200x630: `src/app/opengraph-image.tsx` for the site
+  and `src/app/(site)/projects/[slug]/opengraph-image.tsx` for each project (its title and
+  category). Both use `src/lib/og.tsx`. There is no image file to update.
+- **Structured data**: `ProfessionalService` and `FAQPage` on the home page, `Service` (one
+  per entry in `src/lib/marketing.ts`) on `/services`, `CreativeWork` on each project, and
+  `BreadcrumbList` on the inner pages (`breadcrumbList()` in `src/lib/seo.ts`).
+- **Internal links**: each service has a `projectCategory` in `src/lib/marketing.ts`. Up to
+  three published projects in that category are linked under the service on `/services`,
+  and each project page links back to its service. A service without a `projectCategory`
+  (currently CRM and sales automation) shows no project links.
+- **`public/llms.txt`** summarises the business for AI crawlers. It is a static file with
+  the production domain written in; update it by hand when services or key URLs change.
+- **Icons and manifest**: `src/app/favicon.ico`, `icon.png`, `apple-icon.png`,
+  `src/app/manifest.ts` and `public/icon-192.png` / `icon-512.png`, all cut from the logo.
+- **Analytics is off by default.** Set `NEXT_PUBLIC_GA_ID` on Hostinger and redeploy to
+  load GA4 on the public pages (never on `/admin`). Three events are sent:
+  `book_call_click` (any link to the booking URL), `contact_form_submit` (after the form
+  is accepted) and `chat_opened`. Set `NEXT_PUBLIC_GSC_VERIFICATION` to verify the site in
+  Google Search Console.
+- **Security headers** are set for every response in `next.config.ts`. There is no
+  Content-Security-Policy; adding one means allowing Supabase storage, cal.com and Google
+  Analytics explicitly.
 
 ## Content model
 
@@ -77,7 +142,7 @@ without the site itself touching Supabase. Give the operator's n8n a heartbeat:
 
 The anon key is public by design (it ships in the page bundle and RLS limits it to
 published rows), so storing it in n8n is safe. If the page ever renders without work
-examples or the trust-strip Fiverr line, the database was unreachable; the page still
+examples or the review rating, the database was unreachable; the page still
 returns 200 and heals itself within an hour once Supabase answers again.
 
 ## Deploying changes
