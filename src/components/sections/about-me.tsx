@@ -20,7 +20,7 @@ export default function AboutMe({ reviews, showLink = true }: { reviews: FiverrS
           <h2 className="t-h2 text-white">You work directly with the person who builds your system.</h2>
           <div className="mt-8 grid max-w-[60ch] gap-5">
             <p className="t-lead">
-              Sami Automates is run by Sami Memon, a computer science graduate of Khalifa University. We build AI voice
+              Sami Automates is run by Sami Memon. We build AI voice
               agents on Vapi and Retell, chatbots for websites and WhatsApp, and automations in n8n for businesses that
               want leads answered, followed up and booked without adding staff.
             </p>
