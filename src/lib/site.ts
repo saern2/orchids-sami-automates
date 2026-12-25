@@ -2,6 +2,9 @@ export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:30
 
 export const siteName = "Sami Automates";
 
+/** The person behind the business, spelled as on LinkedIn. Used in copy, bylines and structured data. */
+export const founderName = "Samiullah Memon";
+
 /**
  * Where every "Book a free call" button goes: the 15-minute cal.com meeting.
  * NEXT_PUBLIC_BOOKING_URL overrides it without a code change (https only). If

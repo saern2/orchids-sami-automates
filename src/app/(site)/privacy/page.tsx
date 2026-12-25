@@ -19,7 +19,7 @@ export default async function PrivacyPage() {
       <div className="wrap prose-legal max-w-[820px] pb-28" style={{ marginInline: 0 }}>
         <h2>Who we are</h2>
         <p>
-          This website is operated by Sami Automates, run by Sami Memon. In this policy, &ldquo;we&rdquo; means Sami
+          This website is operated by Sami Automates, run by Samiullah Memon. In this policy, &ldquo;we&rdquo; means Sami
           Automates.
         </p>
 

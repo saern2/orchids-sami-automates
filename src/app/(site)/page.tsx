@@ -12,7 +12,7 @@ import FinalCTASection from "@/components/sections/cta-final";
 import JsonLd from "@/components/site/json-ld";
 import { getSetting } from "@/lib/content";
 import { faqs, services } from "@/lib/marketing";
-import { siteName, siteUrl } from "@/lib/site";
+import { founderName, siteName, siteUrl, socialLinks } from "@/lib/site";
 
 export default async function Home() {
   const [reviews, contact] = await Promise.all([getSetting("fiverr"), getSetting("contact")]);
@@ -23,13 +23,21 @@ export default async function Home() {
         data={{
           "@context": "https://schema.org",
           "@type": "ProfessionalService",
+          "@id": `${siteUrl}/#organization`,
           name: siteName,
           url: siteUrl,
           logo: `${siteUrl}/logo.png`,
           image: `${siteUrl}/logo.png`,
           description:
             "AI voice agents, chatbots, lead generation systems and n8n workflow automation for growing businesses.",
-          founder: { "@type": "Person", name: "Sami Memon" },
+          founder: {
+            "@type": "Person",
+            "@id": `${siteUrl}/about#founder`,
+            name: founderName,
+            jobTitle: "Founder",
+            url: `${siteUrl}/about`,
+            sameAs: [contact?.linkedin ?? socialLinks.linkedin],
+          },
           ...(contact?.email ? { email: contact.email } : {}),
           ...(contact ? { sameAs: [contact.linkedin, contact.x] } : {}),
           ...(reviews
@@ -43,6 +51,17 @@ export default async function Home() {
               itemOffered: { "@type": "Service", name: s.title, description: s.summary, url: `${siteUrl}/services#${s.slug}` },
             })),
           },
+        }}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "@id": `${siteUrl}/#website`,
+          name: siteName,
+          url: siteUrl,
+          inLanguage: "en",
+          publisher: { "@id": `${siteUrl}/#organization` },
         }}
       />
       <JsonLd

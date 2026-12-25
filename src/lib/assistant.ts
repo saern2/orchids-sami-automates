@@ -105,7 +105,7 @@ const intents: Intent[] = [
   {
     keywords: ["who", "sami", "team", "about", "company", "located", "location", "based", "experience"],
     reply:
-      "Sami Automates is run by Sami Memon. You deal directly with the person who builds and supports your system.",
+      "Sami Automates is run by Samiullah Memon. You deal directly with the person who builds and supports your system.",
     action: "contact",
   },
 ];
