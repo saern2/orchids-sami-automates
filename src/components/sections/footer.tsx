@@ -25,7 +25,8 @@ function Column({ title, children }: { title: string; children: React.ReactNode 
 
 const linkClass = "text-[17px] text-white/85 transition-colors hover:text-white";
 
-export default function Footer({ contact }: { contact: ContactSetting | null }) {
+export default function Footer({ contact, showBlog = false }: { contact: ContactSetting | null; showBlog?: boolean }) {
+  const companyLinks = showBlog ? [...company.slice(0, 3), { label: "Blog", href: "/blog" }, ...company.slice(3)] : company;
   const connect = [
     { label: "LinkedIn", href: contact?.linkedin ?? socialLinks.linkedin },
     { label: "X", href: contact?.x ?? socialLinks.x },
@@ -57,7 +58,7 @@ export default function Footer({ contact }: { contact: ContactSetting | null }) 
           </Column>
 
           <Column title="Company">
-            {company.map((item) => (
+            {companyLinks.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className={linkClass}>
                   {item.label}

@@ -54,6 +54,17 @@ export const projectSchema = z.object({
 });
 export type ProjectInput = z.infer<typeof projectSchema>;
 
+export const postSchema = z.object({
+  slug: slugSchema,
+  title: z.string().trim().min(5).max(120),
+  excerpt: z.string().trim().min(20).max(200),
+  body: z.string().trim().min(50).max(60000),
+  cover_url: optionalUrl,
+  tags: lines.pipe(z.array(z.string().max(40)).max(8)),
+  published: checkbox,
+});
+export type PostInput = z.infer<typeof postSchema>;
+
 export const testimonialSchema = z.object({
   author: z.string().trim().min(1).max(120),
   source: z.string().trim().min(1).max(60).default("Fiverr"),

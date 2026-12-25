@@ -7,14 +7,15 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { BookCallLink } from "@/components/site/pill-link";
 
-const navLinks = [
+const baseLinks = [
   { label: "Services", href: "/services" },
   { label: "Work", href: "/projects" },
   { label: "Industries", href: "/industries" },
   { label: "About", href: "/about" },
 ];
 
-export default function Navbar() {
+export default function Navbar({ showBlog = false }: { showBlog?: boolean }) {
+  const navLinks = showBlog ? [...baseLinks, { label: "Blog", href: "/blog" }] : baseLinks;
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 

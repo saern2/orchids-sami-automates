@@ -21,6 +21,21 @@ export interface Project {
   updated_at: string;
 }
 
+export interface Post {
+  id: string;
+  slug: string;
+  title: string;
+  excerpt: string;
+  /** Markdown. */
+  body: string;
+  cover_url: string | null;
+  tags: string[];
+  published: boolean;
+  published_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
 export interface Testimonial {
   id: string;
   author: string;

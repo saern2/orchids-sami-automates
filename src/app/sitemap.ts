@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
-import { getAllPublishedProjects } from "@/lib/content";
+import { getAllPublishedProjects, getPublishedPosts } from "@/lib/content";
+import { postDate } from "@/lib/posts";
 import { siteUrl } from "@/lib/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -16,9 +17,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   // If the database is unreachable this returns [], and the sitemap still lists the static pages.
-  const projects = await getAllPublishedProjects();
+  const [projects, posts] = await Promise.all([getAllPublishedProjects(), getPublishedPosts()]);
+  // The blog is listed only once it has something on it.
+  if (posts.length > 0) {
+    pages.push({ url: `${siteUrl}/blog`, lastModified: new Date(postDate(posts[0])), changeFrequency: "weekly", priority: 0.8 });
+  }
   return [
     ...pages,
+    ...posts.map((p) => ({
+      url: `${siteUrl}/blog/${p.slug}`,
+      lastModified: new Date(p.updated_at),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
     ...projects.map((p) => ({
       url: `${siteUrl}/projects/${p.slug}`,
       lastModified: new Date(p.updated_at),
