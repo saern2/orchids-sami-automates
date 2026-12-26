@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
 import PageHeader from "@/components/site/page-header";
 import JsonLd from "@/components/site/json-ld";
+import PostCard from "@/components/site/post-card";
 import FinalCTASection from "@/components/sections/cta-final";
 import { getPublishedPosts } from "@/lib/content";
-import { formatDate, postDate, readingMinutes } from "@/lib/posts";
+import { postDate } from "@/lib/posts";
 import { breadcrumbList, pageMetadata } from "@/lib/seo";
 import { siteName, siteUrl } from "@/lib/site";
 
@@ -53,38 +52,25 @@ export default async function BlogPage() {
         lead="What we have learned building voice agents, chatbots and workflows for real businesses, written for the people who run them."
       />
 
-      <div className="wrap pb-24 md:pb-32">
+      <div className="paper py-14 md:py-20">
+        <div className="wrap">
         {posts.length === 0 ? (
-          <p className="t-body border-t border-line pt-12">The first articles are being written. In the meantime, see our work or book a call.</p>
+          <p className="text-[1.0625rem]">The first articles are being written. In the meantime, see our work or book a call.</p>
         ) : (
-          <ul className="grid grid-cols-1 gap-x-7 gap-y-14 border-t border-line pt-12 md:grid-cols-2 md:pt-16 lg:grid-cols-3">
-            {posts.map((post, i) => (
-              <li key={post.id} className="min-w-0">
-                <article>
-                  <Link href={`/blog/${post.slug}`} className="group block rounded-[28px]">
-                    {post.cover_url && (
-                      <div className="panel relative mb-5 aspect-[3/2] overflow-hidden">
-                        <Image
-                          src={post.cover_url}
-                          alt=""
-                          fill
-                          priority={i < 3}
-                          sizes="(min-width: 1024px) 400px, (min-width: 768px) 46vw, 92vw"
-                          className="object-cover"
-                        />
-                      </div>
-                    )}
-                    <p className="text-[15px] text-dim-text">
-                      <time dateTime={postDate(post)}>{formatDate(postDate(post))}</time> · {readingMinutes(post.body)} min read
-                    </p>
-                    <h2 className="mt-2 text-[22px] font-medium leading-snug tracking-[-0.025em] text-white">{post.title}</h2>
-                    <p className="mt-2 text-[16.5px] leading-relaxed text-dim-text">{post.excerpt}</p>
-                  </Link>
-                </article>
-              </li>
-            ))}
-          </ul>
+          <>
+            <PostCard post={posts[0]} featured priority />
+            {posts.length > 1 && (
+              <ul className="mt-7 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
+                {posts.slice(1).map((post) => (
+                  <li key={post.id} className="min-w-0">
+                    <PostCard post={post} />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </>
         )}
+        </div>
       </div>
 
       <FinalCTASection />
