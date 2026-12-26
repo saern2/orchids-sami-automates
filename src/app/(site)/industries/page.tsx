@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { breadcrumbList, pageMetadata } from "@/lib/seo";
 import { Check } from "lucide-react";
 import PageHeader from "@/components/site/page-header";
 import JsonLd from "@/components/site/json-ld";
 import { BookCallLink } from "@/components/site/pill-link";
 import FinalCTASection from "@/components/sections/cta-final";
-import { industries } from "@/lib/marketing";
+import { industries, services } from "@/lib/marketing";
 
 export const metadata: Metadata = pageMetadata({
   title: "Industries we build AI automation for",
   description:
-    "AI agents and automation for clinics, real estate, agencies, home services, professional firms and content businesses: enquiries answered, leads followed up, admin handled.",
+    "AI agents and automation for clinics, real estate, agencies, home services, professional firms and content businesses, with what we build for each.",
   path: "/industries",
 });
 
@@ -41,6 +42,31 @@ export default function IndustriesPage() {
                 </li>
               ))}
             </ul>
+            <p className="mt-8 text-[16.5px] leading-relaxed text-dim-text">
+              Usually built with{" "}
+              {industry.services.map((slug, i) => {
+                const service = services.find((s) => s.slug === slug);
+                if (!service) return null;
+                return (
+                  <span key={slug}>
+                    {i > 0 && " and "}
+                    <Link href={`/services#${slug}`} className="link-underline text-white/90">
+                      {service.title.toLowerCase().replace(/\bai\b/g, "AI").replace(/\bcrm\b/g, "CRM")}
+                    </Link>
+                  </span>
+                );
+              })}
+              .
+              {industry.project && (
+                <>
+                  {" "}
+                  <Link href={`/projects/${industry.project}`} className="link-underline text-white/90">
+                    See a system we built
+                  </Link>
+                  .
+                </>
+              )}
+            </p>
           </section>
         ))}
       </div>

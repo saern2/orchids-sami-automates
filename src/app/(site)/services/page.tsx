@@ -13,9 +13,9 @@ import { breadcrumbList } from "@/lib/seo";
 import { siteName, siteUrl } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Services: AI agents, chatbots, lead generation and workflow automation",
+  title: "AI voice agents, chatbots and automation services",
   description:
-    "What Sami Automates builds: AI voice agents, chatbots and assistants, lead generation and outreach, CRM and sales automation, n8n workflow automation and custom AI web apps.",
+    "Six services, each at a fixed price: AI voice agents, chatbots, lead generation, CRM and sales automation, n8n workflow automation and custom AI web apps.",
   path: "/services",
 });
 

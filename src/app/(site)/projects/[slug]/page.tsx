@@ -4,12 +4,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
 import PageHeader from "@/components/site/page-header";
+import SystemDiagram from "@/components/site/system-diagram";
 import ProjectCard from "@/components/site/project-card";
 import JsonLd from "@/components/site/json-ld";
 import { BookCallLink, PillLink } from "@/components/site/pill-link";
 import FinalCTASection from "@/components/sections/cta-final";
 import { getAllPublishedProjects } from "@/lib/content";
-import { visualFor } from "@/lib/project-visuals";
+import { hasDiagram, visualFor } from "@/lib/project-visuals";
 import { slugSchema } from "@/lib/validation";
 import { breadcrumbList, pageMetadata, serviceForCategory } from "@/lib/seo";
 import { siteName, siteUrl } from "@/lib/site";
@@ -54,6 +55,7 @@ export default async function ProjectPage({ params }: Params) {
   if (!found) notFound();
   const { project, others } = found;
   const visual = visualFor(project);
+  const showDiagram = hasDiagram(project.slug);
   const service = serviceForCategory(project.category);
 
   return (
@@ -89,14 +91,15 @@ export default async function ProjectPage({ params }: Params) {
       </PageHeader>
 
       <div className="wrap">
-        {/* Covers uploaded in /admin are 3:2 (1536x1024); a 16:9 frame cut off their top and bottom. */}
-        {project.cover_url && (
+        {/* Projects without a coded diagram show the cover uploaded in /admin (3:2, 1536x1024). */}
+        {showDiagram && <SystemDiagram visual={visual} />}
+        {!showDiagram && project.cover_url && (
           <div className="panel relative aspect-[3/2] overflow-hidden">
             <Image src={project.cover_url} alt={`${project.title}: system overview`} fill priority sizes="(min-width: 1320px) 1240px, 95vw" className="object-cover" />
           </div>
         )}
 
-        <dl className={`grid grid-cols-1 border-t border-line sm:grid-cols-3 ${project.cover_url ? "mt-10" : ""}`}>
+        <dl className={`grid grid-cols-1 border-t border-line sm:grid-cols-3 ${showDiagram || project.cover_url ? "mt-10" : ""}`}>
           {[
             ["Client", clientLabel(project)],
             ["Built for", project.use_case ?? project.category],

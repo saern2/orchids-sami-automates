@@ -52,7 +52,7 @@ export default function Navbar({ showBlog = false }: { showBlog?: boolean }) {
         </nav>
 
         <div className="flex items-center gap-2">
-          <BookCallLink size="sm" className="hidden sm:inline-flex" />
+          <BookCallLink size="sm" className="max-[359px]:!hidden max-sm:h-11 max-sm:!px-4 max-sm:[&_.pill-disc]:!hidden" />
           <button
             type="button"
             className="grid h-11 w-11 place-items-center rounded-full border border-white/10 text-white lg:hidden"

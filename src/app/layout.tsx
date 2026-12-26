@@ -14,7 +14,7 @@ const inter = localFont({
 
 const title = "AI agents, chatbots and workflow automation | Sami Automates";
 const description =
-  "Sami Automates builds AI voice agents, chatbots, lead generation systems and n8n automations that answer every enquiry, follow up every lead and take repetitive work off your team. Fixed price, agreed before work starts.";
+  "Sami Automates builds AI voice agents, chatbots and n8n automations that answer enquiries, follow up leads and remove manual work. Fixed price, agreed up front.";
 
 // Share images come from app/opengraph-image.tsx (and one per project page).
 const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION?.trim();

@@ -136,6 +136,9 @@ const visuals: Record<string, ProjectVisual> = {
   },
 };
 
+/** True when the project has its own diagram above, which then replaces the uploaded cover on its page. */
+export const hasDiagram = (slug: string): boolean => slug in visuals;
+
 export function visualFor(project: Project): ProjectVisual {
   const known = visuals[project.slug];
   if (known) return known;

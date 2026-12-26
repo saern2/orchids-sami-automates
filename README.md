@@ -29,8 +29,9 @@ Where things are edited:
 - **Project card line and coded thumbnail**: `src/lib/project-visuals.ts`, keyed by project
   slug. Thumbnails are drawn in code (`src/components/site/project-thumb.tsx`), so there is
   no image to upload for cards. A project without an entry falls back to its summary and a
-  thumbnail derived from its category and stack. The cover image uploaded in `/admin` is
-  shown at the top of the project's own page.
+  thumbnail derived from its category and stack. A project with an entry shows a large
+  version of its diagram at the top of its page (`system-diagram.tsx`); one without an entry
+  shows the cover image uploaded in `/admin`.
 - **Reviews figure**: the rating and review count come from the `fiverr` site setting in
   `/admin` → Settings. The platform name and profile link are never shown on the public site.
 

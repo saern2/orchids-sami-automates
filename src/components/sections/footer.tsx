@@ -18,12 +18,12 @@ function Column({ title, children }: { title: string; children: React.ReactNode 
   return (
     <nav aria-label={title}>
       <h2 className="mb-5 text-[15px] font-normal tracking-normal text-white/50">{title}</h2>
-      <ul className="grid gap-3">{children}</ul>
+      <ul className="grid gap-1">{children}</ul>
     </nav>
   );
 }
 
-const linkClass = "text-[17px] text-white/85 transition-colors hover:text-white";
+const linkClass = "inline-block py-1 text-[17px] text-white/85 transition-colors hover:text-white";
 
 export default function Footer({ contact, showBlog = false }: { contact: ContactSetting | null; showBlog?: boolean }) {
   const companyLinks = showBlog ? [...company.slice(0, 3), { label: "Blog", href: "/blog" }, ...company.slice(3)] : company;

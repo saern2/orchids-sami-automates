@@ -139,11 +139,17 @@ export interface Industry {
   name: string;
   problem: string;
   handled: string[];
+  /** Slugs of the services most often built for this industry; linked from the industries page. */
+  services: string[];
+  /** Slug of a published project built for this kind of business, if there is one. */
+  project?: string;
 }
 
 export const industries: Industry[] = [
   {
     slug: "medical-clinics",
+    services: ["ai-voice-agents", "ai-chatbots"],
+    project: "ai-inbound-calling",
     name: "Medical and dental clinics",
     problem:
       "Patients call before work, at lunch and after hours, exactly when the front desk is busiest or closed, and no-shows leave gaps in the day.",
@@ -151,6 +157,8 @@ export const industries: Industry[] = [
   },
   {
     slug: "real-estate",
+    services: ["ai-voice-agents", "crm-sales-automation"],
+    project: "real-estate-calling-agent",
     name: "Real estate",
     problem:
       "A buyer who enquires online has usually contacted several agents. Whoever responds first is usually the one who gets the conversation.",
@@ -158,24 +166,28 @@ export const industries: Industry[] = [
   },
   {
     slug: "agencies",
+    services: ["lead-generation", "workflow-automation"],
     name: "Agencies and B2B services",
     problem: "Prospecting, research and first-touch outreach eat the hours that should go to clients and closing.",
     handled: ["Lead lists built to your target audience", "Research and personalised outreach", "Replies and meetings logged in your CRM"],
   },
   {
     slug: "home-services",
+    services: ["ai-voice-agents", "ai-chatbots"],
     name: "Home services",
     problem: "You are on a job with your hands full when the next customer calls, and they will not wait for a call back.",
     handled: ["Calls and chats answered while you work", "Job details and address captured", "Quote visits booked into your calendar"],
   },
   {
     slug: "professional-services",
+    services: ["ai-chatbots", "workflow-automation"],
     name: "Law and professional firms",
     problem: "New-client enquiries interrupt billable work, and an intake that is missed is often a client lost to another firm.",
     handled: ["First-contact intake by phone or chat", "Consultation booking", "Documents and emails summarised for the fee earner"],
   },
   {
     slug: "creators-and-coaches",
+    services: ["workflow-automation", "ai-chatbots"],
     name: "Coaches and content businesses",
     problem: "Posting consistently, researching what works and answering the same questions takes time away from the actual work.",
     handled: ["Posts and reels produced and published on a schedule", "Channel and topic research in one sheet", "Assistants that answer audience and client questions"],
