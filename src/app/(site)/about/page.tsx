@@ -11,7 +11,7 @@ import { getSetting } from "@/lib/content";
 import { founderName, siteName, siteUrl, socialLinks } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About Sami Automates",
+  title: "About: who builds your AI agents and automations",
   description:
     "Sami Automates is run by Samiullah Memon. We build AI agents, chatbots and n8n automations, and you work directly with the person who builds your system.",
   path: "/about",

@@ -7,7 +7,7 @@ import { getSetting } from "@/lib/content";
 import { bookingIsExternal, bookingUrl, socialLinks } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact",
+  title: "Contact: book a free call or send a message",
   description:
     "Book a free 15-minute call or send a message. Tell us what you want automated and we reply within 24 hours with what we would build.",
   path: "/contact",
