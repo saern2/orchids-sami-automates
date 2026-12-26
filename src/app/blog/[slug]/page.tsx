@@ -2,12 +2,17 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import PageHeader from "@/components/site/page-header";
+import { ArrowLeft } from "lucide-react";
 import JsonLd from "@/components/site/json-ld";
 import Markdown from "@/components/site/markdown";
-import { BookCallLink, PillLink } from "@/components/site/pill-link";
+import PostCard from "@/components/site/post-card";
+import PostContents from "@/components/site/post-contents";
+import { BookCallLink } from "@/components/site/pill-link";
 import FinalCTASection from "@/components/sections/cta-final";
 import { getPublishedPosts } from "@/lib/content";
+import { startingPrice } from "@/lib/marketing";
+import { postOutline } from "@/lib/post-outline";
+import { postTopic } from "@/lib/post-topics";
 import { formatDate, postDate, readingMinutes } from "@/lib/posts";
 import { breadcrumbList, pageMetadata } from "@/lib/seo";
 import { founderName, siteName, siteUrl } from "@/lib/site";
@@ -51,6 +56,10 @@ export default async function BlogPostPage({ params }: Params) {
   if (!found) notFound();
   const { post, others } = found;
   const url = `${siteUrl}/blog/${post.slug}`;
+  const outline = postOutline(post.body);
+  const showOutline = outline.length >= 3;
+  const published = formatDate(postDate(post));
+  const updated = formatDate(post.updated_at);
 
   return (
     <>
@@ -79,60 +88,126 @@ export default async function BlogPostPage({ params }: Params) {
       />
 
       <article>
-        <PageHeader title={post.title} lead={post.excerpt} back={{ href: "/blog", label: "All articles" }}>
-          <p className="text-[15px] text-dim-text">
-            By{" "}
-            <Link href="/about" className="link-underline text-white/90">
-              {founderName}
-            </Link>{" "}
-            · <time dateTime={postDate(post)}>{formatDate(postDate(post))}</time> · {readingMinutes(post.body)} min read
-          </p>
-        </PageHeader>
+        <header className="wrap pb-14 pt-[120px] md:pb-20 md:pt-[150px]">
+          <Link href="/blog" className="mb-6 inline-flex items-center gap-2 text-[15px] text-dim-text transition-colors hover:text-white">
+            <ArrowLeft size={16} aria-hidden="true" /> All articles
+          </Link>
 
-        <div className="wrap">
-          {post.cover_url && (
-            <div className="panel relative aspect-[3/2] max-w-[980px] overflow-hidden">
-              <Image src={post.cover_url} alt="" fill priority sizes="(min-width: 1060px) 980px, 95vw" className="object-cover" />
+          <div className={`post-hero ${showOutline || post.cover_url ? "lg:grid-cols-[1.45fr_1fr]" : ""}`}>
+            <div className="grid-bg pointer-events-none absolute inset-0" aria-hidden="true" />
+            <div className="relative">
+              <p className="text-[15px] font-medium text-[#c4b1ff]">{postTopic(post).label}</p>
+              <h1 className="mt-4 text-[clamp(2.1rem,4.3vw,3.6rem)] leading-[1.05] tracking-[-0.042em] text-white">{post.title}</h1>
+              <p className="t-lead mt-6 max-w-[56ch] text-white/75">{post.excerpt}</p>
+              <div className="mt-8 flex items-center gap-3.5">
+                <Image src="/sami.png" alt="" width={48} height={48} className="size-12 rounded-full object-cover object-top" />
+                <p className="text-[15px] leading-snug text-white/70">
+                  <Link href="/about" className="font-medium text-white hover:underline">
+                    {founderName}
+                  </Link>
+                  <br />
+                  <time dateTime={postDate(post)}>{published}</time>
+                  {updated !== published && (
+                    <>
+                      {" "}
+                      · Updated <time dateTime={post.updated_at}>{updated}</time>
+                    </>
+                  )}{" "}
+                  · {readingMinutes(post.body)} min read
+                </p>
+              </div>
             </div>
-          )}
 
-          <div className={`max-w-[72ch] pb-14 md:pb-20 ${post.cover_url ? "pt-12 md:pt-16" : ""}`}>
-            <Markdown>{post.body}</Markdown>
-
-            {post.tags.length > 0 && (
-              <ul className="mt-12 flex flex-wrap gap-2" aria-label="Topics">
-                {post.tags.map((tag) => (
-                  <li key={tag} className="chip">
-                    {tag}
-                  </li>
-                ))}
-              </ul>
+            {post.cover_url ? (
+              <div className="relative aspect-[3/2] self-center overflow-hidden rounded-[20px] border border-line">
+                <Image src={post.cover_url} alt="" fill priority sizes="(min-width: 1024px) 520px, 90vw" className="object-cover" />
+              </div>
+            ) : (
+              showOutline && (
+                <nav aria-label="In this article" className="relative self-center">
+                  <p className="text-[15px] text-white/60">In this article</p>
+                  <ol className="post-hero-contents">
+                    {outline.map((item) => (
+                      <li key={item.id}>
+                        <a href={`#${item.id}`}>{item.text}</a>
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
+              )
             )}
           </div>
+        </header>
 
-          <div className="flex flex-col items-start gap-4 border-t border-line py-12 sm:flex-row sm:items-center">
-            <BookCallLink>Talk it through on a free call</BookCallLink>
-            <PillLink href="/services" variant="ghost">
-              See what we build
-            </PillLink>
+        <div className="paper">
+          <div className="wrap grid grid-cols-1 gap-x-16 gap-y-14 py-14 md:py-20 lg:grid-cols-[minmax(0,740px)_300px] lg:justify-between">
+            <div className="min-w-0">
+              {post.cover_url && showOutline && (
+                <details className="paper-card mb-10 lg:hidden">
+                  <summary className="cursor-pointer text-[17px] font-medium text-[#15131f]">In this article</summary>
+                  <div className="mt-4">
+                    <PostContents items={outline} />
+                  </div>
+                </details>
+              )}
+              <Markdown>{post.body}</Markdown>
+
+              {post.tags.length > 0 && (
+                <ul className="mt-12 flex flex-wrap gap-2" aria-label="Topics">
+                  {post.tags.map((tag) => (
+                    <li key={tag} className="paper-chip">
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              <div className="paper-card mt-12 flex flex-col gap-5 sm:flex-row sm:items-center">
+                <Image src="/sami.png" alt="Samiullah Memon" width={88} height={88} className="size-[88px] shrink-0 rounded-2xl object-cover object-top" />
+                <div>
+                  <p className="text-[19px] font-medium tracking-[-0.02em] text-[#15131f]">Written by {founderName}</p>
+                  <p className="mt-1.5 text-[16px] leading-relaxed text-[#55516a]">
+                    {founderName} runs {siteName} and builds the voice agents, chatbots and workflows these guides describe.{" "}
+                    <Link href="/about" className="font-medium text-[#6330d9] underline underline-offset-4">
+                      More about us
+                    </Link>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <aside className="grid content-start gap-8 lg:sticky lg:top-[104px] lg:max-h-[calc(100vh-128px)] lg:self-start lg:overflow-y-auto">
+              {showOutline && (
+                <nav aria-label="Contents" className="hidden lg:block">
+                  <p className="mb-3 text-[15px] font-medium text-[#15131f]">Contents</p>
+                  <PostContents items={outline} />
+                </nav>
+              )}
+              <div className="post-offer">
+                <p className="text-[21px] font-medium leading-snug tracking-[-0.025em] text-white">Want this working in your business?</p>
+                <p className="mb-6 mt-3 text-[16px] leading-relaxed text-white/75">
+                  Tell us how it is handled today. We will say plainly whether we can help. Projects start from {startingPrice}.
+                </p>
+                <BookCallLink size="sm" />
+              </div>
+            </aside>
           </div>
         </div>
       </article>
 
       {others.length > 0 && (
-        <section className="band band-raised">
+        <section className="paper border-t border-[#e2deef] py-16 md:py-24">
           <div className="wrap">
-            <h2 className="t-h2 text-white">More articles.</h2>
-            <ul className="mt-12 grid grid-cols-1 gap-x-7 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+            <div className="flex flex-wrap items-center justify-between gap-6">
+              <h2 className="t-h2 text-[#15131f]">More articles.</h2>
+              <Link href="/blog" className="text-[17px] font-medium text-[#5a28cf] underline underline-offset-4">
+                All articles
+              </Link>
+            </div>
+            <ul className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
               {others.map((p) => (
-                <li key={p.id}>
-                  <Link href={`/blog/${p.slug}`} className="group block">
-                    <p className="text-[15px] text-dim-text">
-                      <time dateTime={postDate(p)}>{formatDate(postDate(p))}</time>
-                    </p>
-                    <h3 className="mt-2 text-[22px] font-medium leading-snug tracking-[-0.025em] text-white">{p.title}</h3>
-                    <p className="mt-2 text-[16.5px] leading-relaxed text-dim-text">{p.excerpt}</p>
-                  </Link>
+                <li key={p.id} className="min-w-0">
+                  <PostCard post={p} heading="h3" />
                 </li>
               ))}
             </ul>
