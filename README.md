@@ -121,9 +121,9 @@ simply shows no blog.
 - **Icons and manifest**: `src/app/favicon.ico`, `icon.png`, `apple-icon.png`,
   `src/app/manifest.ts` and `public/icon-192.png` / `icon-512.png`, all cut from the logo.
 - **Analytics is off by default.** Set `NEXT_PUBLIC_GA_ID` on Hostinger and redeploy to
-  load GA4 on the public pages (never on `/admin`). Three events are sent:
+  load GA4 on the public pages (never on `/admin`). Four events are sent:
   `book_call_click` (any link to the booking URL), `contact_form_submit` (after the form
-  is accepted) and `chat_opened`. Set `NEXT_PUBLIC_GSC_VERIFICATION` to verify the site in
+  is accepted), `checklist_request` (after the checklist email box is accepted) and `chat_opened`. Set `NEXT_PUBLIC_GSC_VERIFICATION` to verify the site in
   Google Search Console.
 - **Security headers** are set for every response in `next.config.ts`. There is no
   Content-Security-Policy; adding one means allowing Supabase storage, cal.com and Google

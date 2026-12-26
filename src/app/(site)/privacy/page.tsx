@@ -15,7 +15,7 @@ export default async function PrivacyPage() {
 
   return (
     <>
-      <PageHeader title="Privacy Policy" lead="Last updated: 16 December 2026. This page explains what this website collects and what we do with it." />
+      <PageHeader title="Privacy Policy" lead="Last updated: 26 December 2026. This page explains what this website collects and what we do with it." />
       <div className="wrap prose-legal max-w-[820px] pb-28" style={{ marginInline: 0 }}>
         <h2>Who we are</h2>
         <p>
@@ -27,6 +27,10 @@ export default async function PrivacyPage() {
         <ul>
           <li>
             <strong>Contact form:</strong> the name, email address, optional phone number and message you enter.
+          </li>
+          <li>
+            <strong>Free checklist:</strong> the email address you enter to open it, and the article you asked from. The
+            tests you tick are saved only in your own browser and are not sent to us.
           </li>
           <li>
             <strong>Site assistant:</strong> the questions you type into the chat window, together with a random session
@@ -46,7 +50,8 @@ export default async function PrivacyPage() {
 
         <h2>How we use it</h2>
         <p>
-          We use what you send only to reply to you, to prepare a proposal if you ask for one, and to keep the website
+          We use what you send only to reply to you, to prepare a proposal if you ask for one, to contact you about
+          your voice agent if you asked for the checklist, and to keep the website
           secure. We do not sell your information or share it for marketing.
         </p>
 

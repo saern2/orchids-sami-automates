@@ -100,7 +100,7 @@ export default function ChatWidget({ bookingUrl, bookingIsExternal }: { bookingU
           id={panelId}
           role="dialog"
           aria-label="Sami Automates assistant"
-          className="fixed inset-x-3 bottom-[88px] z-[120] flex max-h-[min(620px,calc(100dvh-110px))] flex-col overflow-hidden rounded-[24px] border border-white/15 bg-[#0c0c14] shadow-[0_40px_120px_-20px_rgba(0,0,0,0.9)] sm:inset-x-auto sm:right-6 sm:w-[390px]"
+          className="print:hidden fixed inset-x-3 bottom-[88px] z-[120] flex max-h-[min(620px,calc(100dvh-110px))] flex-col overflow-hidden rounded-[24px] border border-white/15 bg-[#0c0c14] shadow-[0_40px_120px_-20px_rgba(0,0,0,0.9)] sm:inset-x-auto sm:right-6 sm:w-[390px]"
         >
           <header className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-4">
             <div>
@@ -186,7 +186,7 @@ export default function ChatWidget({ bookingUrl, bookingIsExternal }: { bookingU
         aria-expanded={open}
         aria-controls={panelId}
         aria-label={open ? "Close chat with the Sami Automates assistant" : "Open chat with the Sami Automates assistant"}
-        className="fixed bottom-5 right-4 z-[120] grid h-14 w-14 place-items-center rounded-full bg-brand-purple text-white shadow-[0_18px_50px_-12px_rgba(139,92,246,0.9)] ring-1 ring-white/20 transition-transform hover:scale-105 sm:right-6"
+        className="print:hidden fixed bottom-5 right-4 z-[120] grid h-14 w-14 place-items-center rounded-full bg-brand-purple text-white shadow-[0_18px_50px_-12px_rgba(139,92,246,0.9)] ring-1 ring-white/20 transition-transform hover:scale-105 sm:right-6"
       >
         {open ? <X size={22} /> : <MessageCircle size={24} />}
       </button>

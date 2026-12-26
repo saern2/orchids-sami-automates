@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
+import ChecklistOffer from "@/components/site/checklist-offer";
 import JsonLd from "@/components/site/json-ld";
 import Markdown from "@/components/site/markdown";
 import PostCard from "@/components/site/post-card";
@@ -17,6 +18,7 @@ import { formatDate, postDate, readingMinutes } from "@/lib/posts";
 import { breadcrumbList, pageMetadata } from "@/lib/seo";
 import { founderName, siteName, siteUrl } from "@/lib/site";
 import { slugSchema } from "@/lib/validation";
+import { voiceTestCount } from "@/lib/voice-checklist";
 import type { Post } from "@/lib/types";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -57,6 +59,7 @@ export default async function BlogPostPage({ params }: Params) {
   const { post, others } = found;
   const url = `${siteUrl}/blog/${post.slug}`;
   const outline = postOutline(post.body);
+  const topic = postTopic(post);
   const showOutline = outline.length >= 3;
   const published = formatDate(postDate(post));
   const updated = formatDate(post.updated_at);
@@ -96,7 +99,7 @@ export default async function BlogPostPage({ params }: Params) {
           <div className={`post-hero ${showOutline || post.cover_url ? "lg:grid-cols-[1.45fr_1fr]" : ""}`}>
             <div className="grid-bg pointer-events-none absolute inset-0" aria-hidden="true" />
             <div className="relative">
-              <p className="text-[15px] font-medium text-[#c4b1ff]">{postTopic(post).label}</p>
+              <p className="text-[15px] font-medium text-[#c4b1ff]">{topic.label}</p>
               <h1 className="mt-4 text-[clamp(2.1rem,4.3vw,3.6rem)] leading-[1.05] tracking-[-0.042em] text-white">{post.title}</h1>
               <p className="t-lead mt-6 max-w-[56ch] text-white/75">{post.excerpt}</p>
               <div className="mt-8 flex items-center gap-3.5">
@@ -151,6 +154,8 @@ export default async function BlogPostPage({ params }: Params) {
                 </details>
               )}
               <Markdown>{post.body}</Markdown>
+
+              {topic.key === "voice" && <ChecklistOffer source={`/blog/${post.slug}`} count={voiceTestCount} />}
 
               {post.tags.length > 0 && (
                 <ul className="mt-12 flex flex-wrap gap-2" aria-label="Topics">

@@ -293,3 +293,21 @@
 .post-body td:first-child { font-weight: 500; color: #15131f; }
 /* A closing row written in bold is a total. */
 .post-body tr:last-child:has(td:first-child > strong:only-child) td { background: #f4f0ff; border-top: 2px solid #cbb9ff; }
+
+/* ---- Voice agent checklist ---- */
+@page { margin: 14mm 6mm; }
+.checklist-row { display: grid; grid-template-columns: 1.6rem 1fr; gap: 1rem; border: 1px solid #e2deef; border-radius: 18px; background: #fff; padding: 1.2rem 1.35rem; cursor: pointer; }
+.checklist-row:hover { border-color: #b9a3ff; }
+.checklist-row:has(input:checked) { background: #f1fbf7; border-color: #a9dccd; }
+.checklist-row input { color-scheme: light; width: 1.5rem; height: 1.5rem; margin-top: 0.1rem; accent-color: #17695a; cursor: pointer; }
+@media print {
+  body:has(.checklist-page) :is(header.fixed, footer) { display: none !important; }
+  body:has(.checklist-page), body:has(.checklist-page) .bg-ink, .checklist-page, .checklist-page .paper { background: #fff !important; }
+  .checklist-page > header { padding-block: 0 1rem; }
+  .checklist-page h1 { color: #15131f; font-size: 28pt; }
+  .checklist-page .t-lead { color: #35313f; }
+  .checklist-page .paper { padding-block: 0; }
+  .checklist-page section { margin-top: 1.5rem; }
+  .checklist-page section > :is(h2, p) { break-after: avoid; }
+  .checklist-row { padding: 0.6rem 0.8rem; }
+}
