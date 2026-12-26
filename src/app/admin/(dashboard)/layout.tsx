@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { redirect } from "next/navigation";
-import { FolderKanban, MessageSquareQuote, Settings, LogOut, ExternalLink } from "lucide-react";
+import { FolderKanban, MessageSquareQuote, Newspaper, Settings, LogOut, ExternalLink } from "lucide-react";
 import { getAdminUser } from "@/lib/auth";
 import { signOut } from "@/app/admin/actions";
 
@@ -13,6 +13,7 @@ export const metadata: Metadata = {
 
 const nav = [
   { href: "/admin/projects", label: "Projects", Icon: FolderKanban },
+  { href: "/admin/posts", label: "Blog", Icon: Newspaper },
   { href: "/admin/testimonials", label: "Testimonials", Icon: MessageSquareQuote },
   { href: "/admin/settings", label: "Settings", Icon: Settings },
 ];

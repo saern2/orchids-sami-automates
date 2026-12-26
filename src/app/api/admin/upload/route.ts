@@ -20,9 +20,9 @@ const MAGIC: Record<string, (b: Uint8Array) => boolean> = {
 };
 
 /**
- * POST multipart/form-data { file, slug } -> { url }.
+ * POST multipart/form-data { file, slug, folder? } -> { url }. folder is "projects" (default) or "posts".
  * Session + allowlist checked here (never trust the middleware alone).
- * Files are renamed to projects/<slug>/<uuid>.<ext> in the public `media` bucket.
+ * Files are renamed to <folder>/<slug>/<uuid>.<ext> in the public `media` bucket.
  */
 export async function POST(request: Request) {
   const user = await getAdminUser();
@@ -41,6 +41,7 @@ export async function POST(request: Request) {
   if (!slugResult.success) {
     return NextResponse.json({ error: "Invalid slug." }, { status: 400 });
   }
+  const folder = form.get("folder") === "posts" ? "posts" : "projects";
   const file = form.get("file");
   if (!(file instanceof File)) {
     return NextResponse.json({ error: "No file provided." }, { status: 400 });
@@ -57,7 +58,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "File content does not match its image type." }, { status: 415 });
   }
 
-  const path = `projects/${slugResult.data}/${randomUUID()}.${ext}`;
+  const path = `${folder}/${slugResult.data}/${randomUUID()}.${ext}`;
   const supabase = createSupabaseAdminClient();
   const { error } = await supabase.storage.from("media").upload(path, bytes, {
     contentType: file.type,

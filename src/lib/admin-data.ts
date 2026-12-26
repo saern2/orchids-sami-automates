@@ -1,7 +1,7 @@
 import "server-only";
 
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
-import type { Project, SiteSettings, Testimonial } from "@/lib/types";
+import type { Post, Project, SiteSettings, Testimonial } from "@/lib/types";
 
 /**
  * Uncached reads for the admin panel (service role, all rows). Only call
@@ -41,6 +41,21 @@ export async function getTestimonialById(id: string): Promise<Testimonial | null
     .maybeSingle();
   if (error) throw new Error(`getTestimonialById: ${error.message}`);
   return (data as Testimonial | null) ?? null;
+}
+
+export async function listPosts(): Promise<Post[]> {
+  const { data, error } = await createSupabaseAdminClient()
+    .from("posts")
+    .select("*")
+    .order("created_at", { ascending: false });
+  if (error) throw new Error(`listPosts: ${error.message}`);
+  return (data ?? []) as Post[];
+}
+
+export async function getPostById(id: string): Promise<Post | null> {
+  const { data, error } = await createSupabaseAdminClient().from("posts").select("*").eq("id", id).maybeSingle();
+  if (error) throw new Error(`getPostById: ${error.message}`);
+  return (data as Post | null) ?? null;
 }
 
 export async function getAllSettings(): Promise<Partial<SiteSettings>> {

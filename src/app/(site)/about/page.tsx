@@ -8,11 +8,12 @@ import { buildStats } from "@/components/sections/hero";
 import TestimonialsSection from "@/components/sections/testimonials";
 import FinalCTASection from "@/components/sections/cta-final";
 import { getSetting } from "@/lib/content";
+import { founderName, siteName, siteUrl, socialLinks } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "About Sami Automates",
   description:
-    "Sami Automates is run by Sami Memon. We build AI agents, chatbots and n8n automations, and you work directly with the person who builds your system.",
+    "Sami Automates is run by Samiullah Memon. We build AI agents, chatbots and n8n automations, and you work directly with the person who builds your system.",
   path: "/about",
 });
 
@@ -36,11 +37,28 @@ const principles = [
 ];
 
 export default async function AboutPage() {
-  const reviews = await getSetting("fiverr");
+  const [reviews, contact] = await Promise.all([getSetting("fiverr"), getSetting("contact")]);
 
   return (
     <>
       <JsonLd data={breadcrumbList([{ name: "About", path: "/about" }])} />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "AboutPage",
+          url: `${siteUrl}/about`,
+          mainEntity: {
+            "@type": "Person",
+            "@id": `${siteUrl}/about#founder`,
+            name: founderName,
+            jobTitle: "Founder",
+            worksFor: { "@type": "Organization", name: siteName, url: siteUrl },
+            url: `${siteUrl}/about`,
+            image: `${siteUrl}/sami.png`,
+            sameAs: [contact?.linkedin ?? socialLinks.linkedin],
+          },
+        }}
+      />
       <PageHeader
         title="We build AI systems that businesses actually use."
         lead="Sami Automates designs, builds and supports AI agents and automations for growing businesses. The work is practical: systems that answer leads, book appointments and remove manual tasks."

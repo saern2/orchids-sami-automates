@@ -1,6 +1,6 @@
 # Sami Automates
 
-> Sami Automates is an AI automation agency run by Sami Memon. It builds AI voice agents, chatbots, lead generation systems, CRM and sales automation, n8n workflow automation and custom AI web apps for growing businesses. Every project is quoted at a fixed price after a free 15-minute call, and systems are built inside the client's own accounts so the client owns them.
+> Sami Automates is an AI automation agency run by Samiullah Memon. It builds AI voice agents, chatbots, lead generation systems, CRM and sales automation, n8n workflow automation and custom AI web apps for growing businesses. Every project is quoted at a fixed price after a free 15-minute call, and systems are built inside the client's own accounts so the client owns them.
 
 Site: https://sami-automates.site
 Book a free 15-minute call: https://cal.com/sami-automates-pc2s80/15min
@@ -33,6 +33,7 @@ Medical and dental clinics, real estate, agencies and B2B services, home service
 - [Work](https://sami-automates.site/projects): Published projects by category, each with its own page describing what the system does and what it connects to.
 - [Industries](https://sami-automates.site/industries): The problems each kind of business has and what the system handles.
 - [About](https://sami-automates.site/about): Who runs the company and how it works with clients.
+- [Blog](https://sami-automates.site/blog): Guides on AI voice agents, chatbots, lead generation and workflow automation. Feed: https://sami-automates.site/blog/rss.xml
 - [Contact](https://sami-automates.site/contact): Contact form and booking link.
 - [Sitemap](https://sami-automates.site/sitemap.xml): Every page, including each project page.
 

@@ -1,7 +1,7 @@
 import { unstable_cache } from "next/cache";
 import { createClient } from "@supabase/supabase-js";
 import { publicSupabaseEnv } from "@/lib/supabase/env";
-import type { Project, SiteSettings, Testimonial } from "@/lib/types";
+import type { Post, Project, SiteSettings, Testimonial } from "@/lib/types";
 
 export const CONTENT_TAG = "content";
 
@@ -80,6 +80,21 @@ const cachedTestimonials = unstable_cache(
   { tags: [CONTENT_TAG], revalidate: REVALIDATE_SECONDS },
 );
 
+const cachedPosts = unstable_cache(
+  async (): Promise<Post[]> => {
+    const { data, error } = await anonClient()
+      .from("posts")
+      .select("*")
+      .eq("published", true)
+      .order("published_at", { ascending: false })
+      .order("created_at", { ascending: false });
+    if (error) throw new Error(error.message);
+    return (data ?? []) as Post[];
+  },
+  ["content", "posts"],
+  { tags: [CONTENT_TAG], revalidate: REVALIDATE_SECONDS },
+);
+
 const cachedSetting = unstable_cache(
   async (key: keyof SiteSettings): Promise<unknown> => {
     const { data, error } = await anonClient().from("site_settings").select("value").eq("key", key).maybeSingle();
@@ -95,6 +110,9 @@ export const getFeaturedProjects = () => safely<Project[]>("getFeaturedProjects"
 export const getAllPublishedProjects = () => safely<Project[]>("getAllPublishedProjects", [], cachedPublishedProjects);
 
 export const getTestimonials = () => safely<Testimonial[]>("getTestimonials", [], cachedTestimonials);
+
+/** Published blog posts, newest first. */
+export const getPublishedPosts = () => safely<Post[]>("getPublishedPosts", [], cachedPosts);
 
 export const getSetting = <K extends keyof SiteSettings>(key: K) =>
   safely<SiteSettings[K] | null>(`getSetting(${key})`, null, async () => (await cachedSetting(key)) as SiteSettings[K] | null);

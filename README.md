@@ -17,6 +17,7 @@ Public pages live in `src/app/(site)` and share one layout (navbar, footer, chat
 | `/` | Home: hero, stats, clients and tools strip, work, reviews, services, process, industries, about, FAQ |
 | `/services` | The six services in detail (`#ai-voice-agents`, `#ai-chatbots`, ...) |
 | `/projects`, `/projects/[slug]` | All published projects by category, and one page per project |
+| `/blog`, `/blog/[slug]`, `/blog/rss.xml` | Blog index, one page per post, RSS feed. Hidden from the menu and sitemap until a post is published. |
 | `/industries`, `/about`, `/contact` | Industries, company page, contact form and booking link |
 | `/privacy`, `/terms` | Legal pages. **Have these reviewed before relying on them.** |
 
@@ -79,6 +80,24 @@ Copy `.env.example` to `.env.local` for local work. Never commit real values.
 
 `NEXT_PUBLIC_*` values are inlined at build time, so they must exist before `npm run build`
 runs. Runtime values are read by the server on each request.
+
+## Blog
+
+Posts are written in `/admin` → **Blog** and stored in the Supabase `posts` table
+(`supabase/migrations/0002_posts.sql`; apply it once with `npm run db:migrate` or by pasting
+the file into Supabase → SQL Editor). Until the table exists the site works as before and
+simply shows no blog.
+
+- **Writing a post:** New post → title (the slug fills itself), a summary of up to 200
+  characters (also the description shown in Google), tags, and the body in Markdown. Use
+  `##` for section headings; the title is added for you. **Insert image** uploads a picture
+  and drops it into the body; replace "Describe this image" with real alt text.
+- **Publishing:** turn on **Published** and save. The post appears on `/blog`, in the
+  sitemap and in the RSS feed straight away, and the Blog link appears in the menu and
+  footer with the first published post. The publish date is set once and kept.
+- Each post gets `BlogPosting` and `BreadcrumbList` structured data, its own share image
+  and a byline (`founderName` in `src/lib/site.ts`). Raw HTML in a post is shown as text,
+  never executed.
 
 ## SEO and analytics
 
