@@ -113,7 +113,7 @@ simply shows no blog.
   three published projects in that category are shown on that service's page,
   and each project page links back to its service. A service without a `projectCategory`
   (currently CRM and sales automation) shows no project links.
-- **Pages with a `[param]` folder** (`projects`, `services`, `blog`, `admin/posts`) sit outside
+- **Pages with a `[param]` folder** (`projects`, `services`, `blog`, `admin/...`) sit outside
   the `(site)` and `(dashboard)` folders: behind the live CDN their scripts otherwise return
   404 and the page fails. Add new ones the same way.
 - **`public/llms.txt`** summarises the business for AI crawlers. It is a static file with

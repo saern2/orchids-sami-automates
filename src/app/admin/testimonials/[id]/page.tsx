@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { getTestimonialById } from "@/lib/admin-data";
-import TestimonialForm from "../testimonial-form";
+import TestimonialForm from "@/app/admin/(dashboard)/testimonials/testimonial-form";
 
 export const dynamic = "force-dynamic";
 
