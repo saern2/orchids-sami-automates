@@ -40,9 +40,7 @@ export default async function Home() {
           },
           ...(contact?.email ? { email: contact.email } : {}),
           ...(contact ? { sameAs: [contact.linkedin, contact.x] } : {}),
-          ...(reviews
-            ? { aggregateRating: { "@type": "AggregateRating", ratingValue: reviews.rating, reviewCount: reviews.reviews, bestRating: 5 } }
-            : {}),
+          // No aggregateRating here: Google does not accept a business's own page as the source of its rating.
           hasOfferCatalog: {
             "@type": "OfferCatalog",
             name: "Services",

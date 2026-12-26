@@ -15,7 +15,7 @@ export default function Services() {
               Six kinds of system, each one connected to the tools you already use and quoted at a fixed price.
             </p>
           </div>
-          <PillLink href="/services" variant="ghost">
+          <PillLink href="/services" variant="ghost" className="self-start lg:self-auto">
             All services
           </PillLink>
         </div>

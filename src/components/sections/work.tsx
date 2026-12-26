@@ -23,8 +23,11 @@ export default async function WorkSection() {
           </p>
         ) : (
           <div className="mt-14 grid grid-cols-1 gap-x-7 gap-y-12 md:mt-20 md:grid-cols-2 lg:grid-cols-3">
-            {projects.map((project) => (
-              <ProjectCard key={project.id} project={project} />
+            {/* Four on a phone, all six from tablet width up. */}
+            {projects.map((project, i) => (
+              <div key={project.id} className={i > 3 ? "hidden md:block" : undefined}>
+                <ProjectCard project={project} />
+              </div>
             ))}
           </div>
         )}
