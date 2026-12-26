@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { getProjectById } from "@/lib/admin-data";
-import ProjectForm from "../project-form";
+import ProjectForm from "@/app/admin/(dashboard)/projects/project-form";
 
 export const dynamic = "force-dynamic";
 
