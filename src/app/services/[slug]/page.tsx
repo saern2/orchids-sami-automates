@@ -21,7 +21,8 @@ type Params = { params: Promise<{ slug: string }> };
 
 const MAX_PROJECTS = 3;
 
-export const dynamicParams = false;
+// Do not set `dynamicParams = false` here: once an admin save clears the content cache, Next.js then
+// answers 404 for every service page until the next deploy. Unknown slugs get notFound() below.
 
 export const generateStaticParams = () => services.map(({ slug }) => ({ slug }));
 
