@@ -12,7 +12,7 @@ import FinalCTASection from "@/components/sections/cta-final";
 import { getAllPublishedProjects } from "@/lib/content";
 import { hasDiagram, visualFor } from "@/lib/project-visuals";
 import { slugSchema } from "@/lib/validation";
-import { breadcrumbList, pageMetadata, serviceForCategory } from "@/lib/seo";
+import { breadcrumbList, pageMetadata, serviceForCategory, servicePath } from "@/lib/seo";
 import { siteName, siteUrl } from "@/lib/site";
 import type { Project } from "@/lib/types";
 
@@ -158,7 +158,7 @@ export default async function ProjectPage({ params }: Params) {
           {service && (
             <p className="t-body mb-8 max-w-[62ch]">
               This project is part of our{" "}
-              <Link href={`/services#${service.slug}`} className="link-underline text-white">
+              <Link href={servicePath(service.slug)} className="link-underline text-white">
                 {service.title}
               </Link>{" "}
               service.

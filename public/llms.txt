@@ -8,12 +8,12 @@ Contact form: https://sami-automates.site/contact
 
 ## Services
 
-- [AI voice agents](https://sami-automates.site/services#ai-voice-agents): Inbound calls answered on the first ring and outbound follow-ups made on schedule, with appointments booked while the caller is still on the line. Works with Vapi, Retell, Google Calendar, HubSpot and Airtable.
-- [AI chatbots and assistants](https://sami-automates.site/services#ai-chatbots): Assistants for a website, WhatsApp, Slack or Telegram that answer from the client's own content, capture the lead and hand over to the team with full context.
-- [Lead generation and outreach](https://sami-automates.site/services#lead-generation): Prospect lists built on demand, each lead researched and contacted with a personalised first message.
-- [CRM and sales automation](https://sami-automates.site/services#crm-sales-automation): Every call, form and chat lands in the CRM with notes and a next step. Leads are qualified and bookings are made without retyping.
-- [Workflow automation](https://sami-automates.site/services#workflow-automation): The repeated work between tools, automated and monitored in n8n: inbox triage, invoices, content publishing, reports and reminders.
-- [Custom AI web apps](https://sami-automates.site/services#custom-ai-apps): A web interface the client's team logs into, with AI doing the heavy lifting behind it, for cases where an off-the-shelf tool does not fit.
+- [AI voice agents](https://sami-automates.site/services/ai-voice-agents): Inbound calls answered on the first ring and outbound follow-ups made on schedule, with appointments booked while the caller is still on the line. Works with Vapi, Retell, Google Calendar, HubSpot and Airtable.
+- [AI chatbots and assistants](https://sami-automates.site/services/ai-chatbots): Assistants for a website, WhatsApp, Slack or Telegram that answer from the client's own content, capture the lead and hand over to the team with full context.
+- [Lead generation and outreach](https://sami-automates.site/services/lead-generation): Prospect lists built on demand, each lead researched and contacted with a personalised first message.
+- [CRM and sales automation](https://sami-automates.site/services/crm-sales-automation): Every call, form and chat lands in the CRM with notes and a next step. Leads are qualified and bookings are made without retyping.
+- [Workflow automation](https://sami-automates.site/services/workflow-automation): The repeated work between tools, automated and monitored in n8n: inbox triage, invoices, content publishing, reports and reminders.
+- [Custom AI web apps](https://sami-automates.site/services/custom-ai-apps): A web interface the client's team logs into, with AI doing the heavy lifting behind it, for cases where an off-the-shelf tool does not fit.
 
 ## How a project runs
 

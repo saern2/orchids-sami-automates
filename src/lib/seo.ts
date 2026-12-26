@@ -47,6 +47,9 @@ export function breadcrumbList(trail: { name: string; path: string }[]): Record<
   };
 }
 
+/** Address of a service's own page. */
+export const servicePath = (slug: string): string => `/services/${slug}`;
+
 /** The service a project belongs to, matched on the project's category. */
 export function serviceForCategory(category: string): Service | undefined {
   return services.find((s) => s.projectCategory === category);

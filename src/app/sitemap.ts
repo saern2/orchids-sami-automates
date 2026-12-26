@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { getAllPublishedProjects, getPublishedPosts } from "@/lib/content";
+import { services } from "@/lib/marketing";
 import { postDate } from "@/lib/posts";
+import { servicePath } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -8,6 +10,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages: MetadataRoute.Sitemap = [
     { url: `${siteUrl}/`, lastModified: now, changeFrequency: "monthly", priority: 1 },
     { url: `${siteUrl}/services`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
+    ...services.map((s) => ({ url: `${siteUrl}${servicePath(s.slug)}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.8 })),
     { url: `${siteUrl}/projects`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${siteUrl}/industries`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${siteUrl}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },

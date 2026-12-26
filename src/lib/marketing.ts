@@ -194,7 +194,12 @@ export const industries: Industry[] = [
   },
 ];
 
-export const faqs = [
+export interface Faq {
+  question: string;
+  answer: string;
+}
+
+export const faqs: Faq[] = [
   {
     question: "What can you automate?",
     answer:
