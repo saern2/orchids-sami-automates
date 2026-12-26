@@ -1,6 +1,6 @@
 # Sami Automates
 
-> Sami Automates is an AI automation agency run by Samiullah Memon. It builds AI voice agents, chatbots, lead generation systems, CRM and sales automation, n8n workflow automation and custom AI web apps for growing businesses. Every project is quoted at a fixed price after a free 15-minute call, and systems are built inside the client's own accounts so the client owns them.
+> Sami Automates is an AI automation agency run by Samiullah Memon. It builds AI voice agents, chatbots, lead generation systems, CRM and sales automation, n8n workflow automation and custom AI web apps for growing businesses. Projects start from $299, and every project is quoted at a fixed price after a free 15-minute call, and systems are built inside the client's own accounts so the client owns them.
 
 Site: https://sami-automates.site
 Book a free 15-minute call: https://cal.com/sami-automates-pc2s80/15min

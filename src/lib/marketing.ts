@@ -6,6 +6,9 @@
  * can back up. Do not add figures that have not been measured.
  */
 
+/** Shown wherever the site states a price. Change it here only. */
+export const startingPrice = "$299";
+
 export interface Service {
   slug: string;
   title: string;
@@ -228,7 +231,7 @@ export const faqs: Faq[] = [
   {
     question: "What does it cost?",
     answer:
-      "Every project is quoted at a fixed price after the free call, so you know the full cost before you commit. There are no hourly surprises.",
+      `Projects start from ${startingPrice}. What yours costs depends on what it has to do and which tools it connects to. After the free call you get one fixed price, so you know the full cost of the build before you commit. There are no hourly surprises.`,
   },
   {
     question: "Is our customer data safe?",

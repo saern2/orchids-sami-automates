@@ -11,7 +11,7 @@ import { BookCallLink, PillLink } from "@/components/site/pill-link";
 import ProjectCard from "@/components/site/project-card";
 import SystemDiagram from "@/components/site/system-diagram";
 import { getAllPublishedProjects, getSetting } from "@/lib/content";
-import { industries, services } from "@/lib/marketing";
+import { industries, services, startingPrice } from "@/lib/marketing";
 import { visualFor } from "@/lib/project-visuals";
 import { breadcrumbList, pageMetadata, servicePath } from "@/lib/seo";
 import { servicePages } from "@/lib/service-pages";
@@ -101,7 +101,7 @@ export default async function ServicePage({ params }: Params) {
             </PillLink>
           )}
         </div>
-        <p className="mt-5 text-[15px] text-dim-text">Free 15-minute call. Fixed price before any work starts.</p>
+        <p className="mt-5 text-[15px] text-dim-text">Free 15-minute call. Projects start from {startingPrice}, with the price fixed before any work starts.</p>
       </PageHeader>
 
       <div className="wrap">
