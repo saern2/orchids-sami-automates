@@ -2,8 +2,9 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { services } from "@/lib/marketing";
 import { PillLink } from "@/components/site/pill-link";
+import { servicePath } from "@/lib/seo";
 
-/** Six services in one ruled grid. Each cell links to its section on the services page. */
+/** Six services in one ruled grid. Each cell links to that service's page. */
 export default function Services() {
   return (
     <section id="services" className="band">
@@ -23,7 +24,7 @@ export default function Services() {
         <ul className="mt-14 grid grid-cols-1 border-l border-t border-line md:mt-20 md:grid-cols-2 lg:grid-cols-3">
           {services.map((service) => (
             <li key={service.slug} className="border-b border-r border-line">
-              <Link href={`/services#${service.slug}`} className="group flex h-full flex-col p-8 transition-colors hover:bg-white/[0.03] md:p-10">
+              <Link href={servicePath(service.slug)} className="group flex h-full flex-col p-8 transition-colors hover:bg-white/[0.03] md:p-10">
                 <span className="flex items-start justify-between gap-4">
                   <h3 className="t-h3 text-white">{service.title}</h3>
                   <ArrowUpRight size={22} aria-hidden="true" className="mt-1 shrink-0 text-white/35 transition-colors group-hover:text-brand-glow" />

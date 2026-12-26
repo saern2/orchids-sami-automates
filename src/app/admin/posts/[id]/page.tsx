@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { getPostById } from "@/lib/admin-data";
-import PostForm from "../post-form";
+import PostForm from "@/app/admin/(dashboard)/posts/post-form";
 
 export const dynamic = "force-dynamic";
 

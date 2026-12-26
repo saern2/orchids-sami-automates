@@ -28,12 +28,12 @@ export default function HeroSection({ reviews }: { reviews: FiverrSetting | null
 
       <div className="wrap relative">
         <h1 className="hero-rise t-hero mx-auto max-w-[17ch] text-center text-white">
-          AI systems that capture every lead and cut the manual work.
+          AI agents that answer enquiries, follow up leads and cut the manual work.
         </h1>
 
         <p className="hero-rise t-lead mx-auto mt-7 max-w-[58ch] text-center md:mt-9" style={{ animationDelay: "0.08s" }}>
-          We build AI voice agents, chatbots and n8n automations that answer every enquiry, follow up every lead and
-          take repetitive work off your team. Fixed price, agreed before any work starts.
+          We build AI voice agents, chatbots and n8n automations that work day and night, inside the tools you
+          already use. Fixed price, agreed before any work starts.
         </p>
 
         <div className="hero-rise flex flex-col items-center justify-center gap-4 pt-9 sm:flex-row md:pt-11" style={{ animationDelay: "0.14s" }}>

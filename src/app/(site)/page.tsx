@@ -13,6 +13,7 @@ import JsonLd from "@/components/site/json-ld";
 import { getSetting } from "@/lib/content";
 import { faqs, services } from "@/lib/marketing";
 import { founderName, siteName, siteUrl, socialLinks } from "@/lib/site";
+import { servicePath } from "@/lib/seo";
 
 export default async function Home() {
   const [reviews, contact] = await Promise.all([getSetting("fiverr"), getSetting("contact")]);
@@ -46,7 +47,7 @@ export default async function Home() {
             name: "Services",
             itemListElement: services.map((s) => ({
               "@type": "Offer",
-              itemOffered: { "@type": "Service", name: s.title, description: s.summary, url: `${siteUrl}/services#${s.slug}` },
+              itemOffered: { "@type": "Service", name: s.title, description: s.summary, url: `${siteUrl}${servicePath(s.slug)}` },
             })),
           },
         }}

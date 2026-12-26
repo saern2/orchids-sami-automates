@@ -4,6 +4,7 @@ import type { ContactSetting } from "@/lib/types";
 import { services } from "@/lib/marketing";
 import { bookingUrl, socialLinks } from "@/lib/site";
 import { BookCallLink } from "@/components/site/pill-link";
+import { servicePath } from "@/lib/seo";
 
 const company = [
   { label: "About", href: "/about" },
@@ -50,7 +51,7 @@ export default function Footer({ contact, showBlog = false }: { contact: Contact
           <Column title="Services">
             {services.map((s) => (
               <li key={s.slug}>
-                <Link href={`/services#${s.slug}`} className={linkClass}>
+                <Link href={servicePath(s.slug)} className={linkClass}>
                   {s.title}
                 </Link>
               </li>

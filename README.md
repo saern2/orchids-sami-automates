@@ -15,7 +15,8 @@ Public pages live in `src/app/(site)` and share one layout (navbar, footer, chat
 | Route | What it is |
 |---|---|
 | `/` | Home: hero, stats, clients and tools strip, work, reviews, services, process, industries, about, FAQ |
-| `/services` | The six services in detail (`#ai-voice-agents`, `#ai-chatbots`, ...) |
+| `/services` | Overview of the six services |
+| `/services/[slug]` | One page per service: diagram, what you get, projects, FAQ. Copy in `src/lib/service-pages.ts` and `src/lib/marketing.ts` |
 | `/projects`, `/projects/[slug]` | All published projects by category, and one page per project |
 | `/blog`, `/blog/[slug]`, `/blog/rss.xml` | Blog index, one page per post, RSS feed. Hidden from the menu and sitemap until a post is published. |
 | `/industries`, `/about`, `/contact` | Industries, company page, contact form and booking link |
@@ -103,15 +104,18 @@ simply shows no blog.
 ## SEO and analytics
 
 - **Share images** are drawn in code at 1200x630: `src/app/opengraph-image.tsx` for the site
-  and `src/app/(site)/projects/[slug]/opengraph-image.tsx` for each project (its title and
+  and `src/app/projects/[slug]/opengraph-image.tsx` for each project (its title and
   category). Both use `src/lib/og.tsx`. There is no image file to update.
 - **Structured data**: `ProfessionalService` and `FAQPage` on the home page, `Service` (one
-  per entry in `src/lib/marketing.ts`) on `/services`, `CreativeWork` on each project, and
+  per entry in `src/lib/marketing.ts`) on `/services` and on each service page, `CreativeWork` on each project, and
   `BreadcrumbList` on the inner pages (`breadcrumbList()` in `src/lib/seo.ts`).
 - **Internal links**: each service has a `projectCategory` in `src/lib/marketing.ts`. Up to
-  three published projects in that category are linked under the service on `/services`,
+  three published projects in that category are shown on that service's page,
   and each project page links back to its service. A service without a `projectCategory`
   (currently CRM and sales automation) shows no project links.
+- **Pages with a `[param]` folder** (`projects`, `services`, `blog`, `admin/posts`) sit outside
+  the `(site)` and `(dashboard)` folders: behind the live CDN their scripts otherwise return
+  404 and the page fails. Add new ones the same way.
 - **`public/llms.txt`** summarises the business for AI crawlers. It is a static file with
   the production domain written in; update it by hand when services or key URLs change.
 - **Icons and manifest**: `src/app/favicon.ico`, `icon.png`, `apple-icon.png`,

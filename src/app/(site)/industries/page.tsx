@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { breadcrumbList, pageMetadata } from "@/lib/seo";
+import { breadcrumbList, pageMetadata, servicePath } from "@/lib/seo";
 import { Check } from "lucide-react";
 import PageHeader from "@/components/site/page-header";
 import JsonLd from "@/components/site/json-ld";
@@ -50,7 +50,7 @@ export default function IndustriesPage() {
                 return (
                   <span key={slug}>
                     {i > 0 && " and "}
-                    <Link href={`/services#${slug}`} className="link-underline text-white/90">
+                    <Link href={servicePath(slug)} className="link-underline text-white/90">
                       {service.title.toLowerCase().replace(/\bai\b/g, "AI").replace(/\bcrm\b/g, "CRM")}
                     </Link>
                   </span>
