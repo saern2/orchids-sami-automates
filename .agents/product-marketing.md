@@ -11,7 +11,7 @@ unknown and must come from the owner; nothing here was invented to fill a gap.
 **What it does:** Designs, builds and supports AI voice agents, chatbots, lead generation systems, CRM and sales automation, n8n workflows and custom AI web apps. Everything is built inside the client's own accounts and connected to the tools they already use.
 **Product category:** AI automation agency (how buyers search: "AI voice agent for clinics", "AI receptionist", "n8n automation agency", "AI chatbot for business").
 **Product type:** Done-for-you service.
-**Business model:** Fixed price per project, agreed after a free 15-minute call and before work starts. [NEED: typical price range, and whether ongoing support is a retainer]
+**Business model:** Fixed price per project, agreed after a free 15-minute call and before work starts. Projects start from $299 (set by the owner; `startingPrice` in `src/lib/marketing.ts`). [NEED: typical price range, and whether ongoing support is a retainer]
 
 ## Target Audience
 **Target companies:** Small and mid-sized businesses where revenue starts with a lead, a call or a booking: medical and dental clinics, real estate, agencies and B2B services, home services, law and professional firms, coaches and content businesses.

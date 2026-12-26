@@ -1,4 +1,5 @@
 import { BookCallLink } from "@/components/site/pill-link";
+import { startingPrice } from "@/lib/marketing";
 
 export default function FinalCTASection({
   title = "Let's find the first thing worth automating.",
@@ -16,7 +17,7 @@ export default function FinalCTASection({
         <div className="mt-11 flex justify-center">
           <BookCallLink size="lg">Book a free call</BookCallLink>
         </div>
-        <p className="mt-6 text-[15px] text-dim-text">No obligation. You get a fixed price before any work starts.</p>
+        <p className="mt-6 text-[15px] text-dim-text">No obligation. Projects start from {startingPrice}, with a fixed price agreed before any work starts.</p>
       </div>
     </section>
   );
